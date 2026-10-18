@@ -1,0 +1,35 @@
+Your task is to analyze two error annotations and determine whether they point to the same underlying issue.
+
+You will be provided with:
+1. **Context**: The original text where the errors were found.
+2. **Error A**: Contains a text span and an explanation.
+3. **Error B**: Contains a text span and an explanation.
+
+Guidelines:
+1. **Same Underlying Error**: The errors stem from the same root cause or fundamental flaw.
+    - The text spans do not need to be perfectly identical. They may overlap or encompass different words, as long as they target the same localized issue.
+    - The explanations do not need to be phrased identically. Focus on the core intent and reasoning of the annotation.
+2. **Different Errors**: The errors refer to distinct issues.
+    - Even if the text spans are identical, if the explanations point out completely different problems, then they should be considered as different.
+
+
+### Input Data
+
+**Context:**
+{query}
+
+{response}
+
+
+**Error A:**
+- **Erroneous Span:** "{span_a}"
+- **Explanation:** "{explanation_a}"
+
+
+**Error B:**
+- **Erroneous Span:** "{span_b}"
+- **Explanation:** "{explanation_b}"
+
+
+### Output Format
+"same" or "different"

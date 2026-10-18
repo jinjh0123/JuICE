@@ -1,0 +1,24 @@
+## Task Description
+
+Your objective is to critically evaluate the provided question and its response to spot any cultural or linguistic inaccuracies within a specific paragraph.
+
+For the given **paragraph**, pinpoint any flawed segments and provide a justification for why they are incorrect.
+
+Your output must be formatted strictly as a JSON array.
+- Each identified error must be represented as a standalone JSON object within the array.
+- Every object must contain exactly these three keys:
+    1. "span": The exact text segment that contains the error (string).
+    2. "reason": A clear explanation of why the text is erroneous (string).
+    3. "error_type": Must be categorized as "cultural error", "linguistic error", or "both" (string).
+- If multiple errors are present, your array should include an object for each one.
+- If absolutely no errors are detected, simply return an empty array ([]).
+- Do not enclose your output in Markdown code blocks (e.g., ```json).
+
+## Question
+{query}
+
+## Response
+{response}
+
+## Paragraph
+{paragraph}

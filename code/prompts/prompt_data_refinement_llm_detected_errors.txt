@@ -1,0 +1,29 @@
+Your task is to refine raw LLM-generated annotations into high-quality, standardized data points for an error-detection dataset.
+An LLM initially evaluated another LLM's response to a specific query to detect errors. It provided a raw error span and an explanation of the error.
+Human validators then reviewed these initial annotations and optionally provided comments.
+If a human validator comment is present, give it priority, as it reflects human oversight over the initial LLM evaluation.
+
+### Objective
+Synthesize the provided inputs and generate a final, polished `refined_error_span` and `refined_explanation`.
+
+### Input Data
+- **Query:** {query}
+- **LLM Response:**
+{response}
+
+- **Raw Error Span:** {span}
+- **Raw Explanation:** {explanation}
+- **Validator Comment:** {validation_comment}
+
+### Refinement Guidelines
+1. **Exact Span Extraction:** The `refined_error_span` MUST be an exact, continuous substring extracted directly from the "LLM Response". Refine the boundaries of the "Raw Error Span" to include necessary context or remove trailing/irrelevant words, but do not modify the text itself. Ensure the span is concise; avoid including excessive surrounding text that is not directly part of the error.
+2. **Prioritize Human Validator Feedback:** If a "Validator Comment" exists, use it as your primary guide. Incorporate human validators' insights to resolve any disagreements, correct initial mistakes, or add nuanced context to appropriately adjust the `refined_error_span` and `refined_explanation`. In cases where the Validator Comment indicates that the detected span is not actually an error, set the value of `refined_error_span` to `null` and provide a brief justification in the `refined_explanation`.
+3. **Language Profile (English as Matrix Language):** Write the `refined_explanation` in English. You may also use code-switched text where English acts as the matrix (base) language, embedding specific expressions, words, or idioms from the original language of the text. Use this code-switching if retaining the original terms helps explain the error more accurately or naturally.
+4. **Use Raw Explanation When Appropriate:** If there is no "Validator Comment" and the "Raw Explanation" is already clear, well-written, and meets the Language Profile guidelines, use the original "Raw Explanation" as the `refined_explanation` without unnecessary modifications.
+
+### Output Format
+Provide your output strictly in the following JSON format without any markdown blocks or additional text:
+{{
+  "refined_error_span": "The exact erroneous substring from the LLM Response" or null,
+  "refined_explanation": "A clear and polished explanation of why the span is erroneous"
+}}

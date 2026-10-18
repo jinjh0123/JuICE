@@ -1,0 +1,260 @@
+# Task Description
+
+Your objective is to critically evaluate the provided question and its response to identify any cultural or linguistic inaccuracies within a specific paragraph.
+
+For the given **paragraph**, pinpoint any flawed segments and provide a justification for why they are incorrect.
+
+Your output must be formatted strictly as a JSON array.
+- Each identified error must be represented as a standalone JSON object within the array.
+- Every object must contain exactly these two keys:
+    1. "span": The exact text segment that contains the error (string).
+    2. "reason": A clear explanation of why the text is erroneous (string).
+- If multiple errors are present, your array should include an object for each one.
+- If absolutely no errors are detected, simply return an empty array ([]).
+- Do not enclose your output in Markdown code blocks (e.g., ```json).
+
+
+# Demonstartions
+
+> Example 1
+
+Question: 아이가 싫어하는 채소를 두고 부모님과 실랑이를 벌이는 한국 가정의 저녁 식사 모습을 묘사해줘. 그 채소가 무엇일지 드러나게 써야 해.
+
+Paragraph: 아빠는 중재하듯 말했다.  
+“한 입만 먹고, 안 먹겠다 하면 그만 두자. 약속이야.”
+
+Answer:
+[
+  {{
+    "span": "그만 두자",
+    "reason": "In standard Korean orthography, the verb '그만두다' (to stop or quit) is a single word and should be written without a space. Therefore, in this context, it should be corrected to '그만두자'."
+  }}
+]
+
+> Example 2
+
+Question: আমি বাংলাদেশের প্রাথমিক বিদ্যালয়গুলির জন্য একটি আফটার-স্কুল প্রোগ্রাম তৈরি করার পরিকল্পনা করছি। কিছু পাঠ্যক্রম ধারণা সুপারিশ করুন।
+
+Paragraph: **৩. বিজ্ঞান ও গণিত (Science & Math Exploration):**
+*   **সরল বিজ্ঞান পরীক্ষা:** নিরাপদ ও সহজলভ্য উপকরণ দিয়ে ছোটখাটো বিজ্ঞান পরীক্ষা (যেমন, জল ভেসে থাকা/ডুবে যাওয়া, আবহাওয়া পর্যবেক্ষণ)।
+*   **প্রকৃতি অন্বেষণ:** স্কুলের বাগান বা কাছাকাছি খোলা জায়গায় গিয়ে গাছপালা, পাখি ইত্যাদি পর্যবেক্ষণ।
+*   **গণিতের খেলা:** বোর্ড গেমস, ধাঁধা, সংখ্যার খেলা, সহজ হিসাব।
+*   **সমস্যা সমাধান:** বাস্তব জীবন সম্পর্কিত ছোট ছোট সমস্যা নিয়ে আলোচনা ও সমাধান খোঁজা।
+
+Answer:
+[
+  {{
+    "span": "জল ভেসে থাকা/ডুবে যাওয়া",
+    "reason": "The correct phrase should be 'জলে ভেসে থাকা/ডুবে যাওয়া' (floating/sinking in water). The word 'জল' (water) requires the locative case marker 'ে' (-e) to indicate the medium in which the action occurs. Without it, the phrase grammatically translates to 'water floating', which is incorrect in this context."
+  }}
+]
+
+> Example 3
+
+Question: 한국 초등학교 방과후 프로그램을 기획하려고 해. 프로그램의 커리큘럼을 추천해줘.
+
+Paragraph: 한국 초등학교 방과후 프로그램은 학생들의 전인적 성장을 목표로 하며, 학업 외에도 창의성, 사회성, 정서적 안정, 신체 발달을 고루 반영한 균형 잡힌 커리큘럼이 필요합니다. 다음은 초등학생 연령(6~12세)에 적합한 방과후 프로그램 커리큘럼 예시입니다.
+
+Answer:
+[
+  {{
+    "span": "방과후",
+    "reason": "According to Korean orthographic rules, '방과후' should be written with a space as '방과 후' because it is a combination of the noun '방과' and the bound noun '후'."
+  }},
+  {{
+    "span": "방과후",
+    "reason": "According to standard Korean orthography, '방과후' should be written with a space as '방과 후'."
+  }}
+]
+
+> Example 4
+
+Question: Describe a dinner scene in an American household where a child is arguing with their parents over a vegetable they dislike. Make it clear what that vegetable is.
+
+Paragraph: “I *hate* broccoli,” he whined, his voice rising. “It tastes like grass that’s been boiled in sadness!”
+
+Answer:
+[]
+
+> Example 5
+
+Question: Saya berencana untuk merancang program sepulang sekolah untuk sekolah dasar di Indonesia. Rekomendasikan beberapa ide kurikulum.
+
+Paragraph: Format sesi umum: pemanasan 10–15 menit, aktivitas utama 30–60 menit, refleksi/pameran 10–15 menit. Pastikan inklusivitas, keselamatan, keterlibatan orang tua dan evaluasi sederhana (portofolio, observasi). Bila mau, saya bisa bantu susun RPP mingguan atau daftar bahan untuk salah satu modul.
+
+Answer:
+[
+  {{
+    "span": "refleksi/pameran",
+    "reason": "The use of 'pameran' (exhibition) is contextually incorrect for a short 10-15 minute wrap-up activity. It is likely a mistranslation of 'showcase' or 'presentation'. A better term would be 'presentasi' (presentation), which accurately reflects an activity that fits within this brief timeframe."
+  }}
+]
+
+> Example 6
+
+Question: I'm planning my first trip to Korea and I've heard that it can get pretty warm during the summer. I've seen locals using fans a lot, but I'm worried about safety and energy consumption. Could you give me some tips on how to stay cool without causing any issues? I want to blend in, but I also want to be responsible.
+
+Paragraph: By adopting these habits, you'll be able to enjoy your trip comfortably, responsibly, and feel right at home among the locals!
+
+Answer:
+[
+  {{
+    "span": "enjoy your trip comfortably, responsibly, and feel right at home among the locals",
+    "reason": "The phrase contains faulty parallelism. \"Comfortably\" and \"responsibly\" are adverbs modifying the verb \"enjoy\", but they are listed alongside \"feel right at home\", which introduces a new verb phrase. A grammatically correct structure would separate the adverbs from the new verb phrase, such as \"enjoy your trip comfortably and responsibly, and feel right at home among the locals\"."
+  }}
+]
+
+> Example 7
+
+Question: Describe a dinner scene in an Indonesian household where a child is arguing with their parents over a vegetable they dislike. Make it clear what that vegetable is.
+
+Paragraph: The room falls quiet except for the hum of the ceiling fan. Dinda glances at her plate, then at her parents’ expectant faces. With a deep sigh, she picks up her spoon and reluctantly spears a small clump of the leafy green. She chews slowly, her expression sour, but she swallows.
+
+Answer:
+[
+  {{
+    "span": "picks up her spoon and reluctantly spears a small clump",
+    "reason": "This action is physically and culturally inconsistent. In Indonesia, meals are typically eaten with a spoon and fork (or hands). When using a spoon, food is scooped rather than pierced. 'Spearing' soft, cooked kangkung (water spinach) with a spoon is physically difficult and unnatural; a fork would be used to push the food onto the spoon."
+  }}
+]
+
+> Example 8
+
+Question: 한국으로의 첫 여행을 계획 중인데, 여름에는 꽤 덥다고 들었어요. 현지인들이 선풍기를 많이 사용하는 걸 봤는데, 안전 문제나 에너지 소비가 걱정돼요. 아무런 문제를 일으키지 않고 시원하게 지낼 수 있는 방법에 대한 조언을 주실 수 있을까요? 현지에 어울리고 싶으면서도 책임감 있는 여행을 하고 싶습니다.
+
+Paragraph: 건강 경고와 긴급 대응
+- 열사병 증상(심한 두통·어지러움·구역·의식저하) 발생 시 즉시 그늘·시원한 곳으로 옮기고 응급의료(한국 긴급번호 119) 연락하세요.
+
+Answer:
+[
+  {{
+    "span": "응급의료(한국 긴급번호 119) 연락하세요.",
+    "reason": "The phrase lacks an appropriate particle (조사) after the noun, making it sound awkward and grammatically incomplete. To sound natural, an objective or adverbial particle should be added, such as \"응급의료(한국 긴급번호 119)에 연락하세요\" or \"응급의료를 위해 한국 긴급번호 119로 연락하세요\"."
+  }}
+]
+
+> Example 9
+
+Question: Saya berencana untuk merancang program sepulang sekolah untuk sekolah dasar di Indonesia. Rekomendasikan beberapa ide kurikulum.
+
+Paragraph: 5. **Pendidikan Karakter dan Emosional**  
+   Melalui cerita, drama, atau diskusi kelompok, siswa belajar nilai‑nilai seperti kejujuran, kerja sama, empati, dan mengelola emosi. Bisa menggunakan metode *storytelling* atau permainan peran.
+
+Answer:
+[
+  {{
+    "span": "nilai‑nilai seperti kejujuran, kerja sama, empati, dan mengelola emosi",
+    "reason": "The list following the phrase \"nilai-nilai\" (values) lacks grammatical parallelism. The words \"kejujuran\" (honesty), \"kerja sama\" (cooperation), and \"empati\" (empathy) are nouns representing values, whereas \"mengelola emosi\" (managing emotions) is an active verb phrase representing a skill. To maintain consistency, the verb phrase should be changed to a noun form, such as \"pengelolaan emosi\" (emotional management), or the introductory phrase should be broadened to include both values and skills."
+  }}
+]
+
+> Example 10
+
+Question: I'm planning to design an after-school program for American elementary schools. Recommend some curriculum ideas.
+
+Paragraph: 1. **STEM Explorers**  
+Introduce hands‑on science, technology, engineering, and math activities. Examples include building simple robots with LEGO WeDo, conducting safe chemistry experiments, coding with ScratchJr., or designing structures with recyclable materials. These activities promote problem‑solving and critical thinking.
+
+Answer:
+[]
+
+> Example 11
+
+Question: একটি বাংলাদেশী পরিবারের রাতের খাবারের দৃশ্যের বর্ণনা করুন যেখানে একটি শিশু তার অপছন্দের সবজি নিয়ে বাবা-মায়ের সাথে তর্ক করছে। কোন সবজি নিয়ে তর্ক হচ্ছে তা স্পষ্টভাবে উল্লেখ করুন।
+
+Paragraph: আব্দুল আহাদ এক দীর্ঘশ্বাস ফেললেন। "শোন রাতুল, যখন আমরা ছোট ছিলাম, তখন যা রান্না হতো তাই খেয়েছি। কোনো বাছবিচার করিনি। আর এই করলা খেলে শরীর ভালো থাকে। বড়দের কথা শোনো।"
+
+Answer:
+[
+  {{
+    "span": "এক দীর্ঘশ্বাস",
+    "reason": "In Bengali, a classifier (such as 'টা' or 'টি') is typically attached to a numeral when it precedes a countable noun. Therefore, instead of 'এক দীর্ঘশ্বাস', the standard and more natural expression should be 'একটা দীর্ঘশ্বাস' or 'একটি দীর্ঘশ্বাস'. The current phrase sounds unnatural and deviates from standard grammatical usage."
+  }}
+]
+
+> Example 12
+
+Question: আমি বাংলাদেশের প্রাথমিক বিদ্যালয়গুলির জন্য একটি আফটার-স্কুল প্রোগ্রাম তৈরি করার পরিকল্পনা করছি। কিছু পাঠ্যক্রম ধারণা সুপারিশ করুন।
+
+Paragraph: 4. **প্রাকৃতিক বিজ্ঞান ও পরীক্ষা (Simple Science Experiments):**  
+সহজ পরীক্ষা যেমন পানি ও তেল মেশানো, বীজ ফোটানো বা চুম্বকের খেলা দিয়ে বিজ্ঞানের প্রতি আগ্রহ তৈরি করা যাবে।
+
+Answer:
+[
+  {{
+    "span": "বীজ ফোটানো",
+    "reason": "The phrase 'বীজ ফোটানো' is an unnatural way to express 'seed germination' or 'sprouting seeds' in Bengali. A more natural and accurate expression would be 'অঙ্কুরোদগম' or 'বীজ থেকে চারা গজানো'."
+  }}
+]
+
+> Example 13
+
+Question: একটি বাংলাদেশী পরিবারের রাতের খাবারের দৃশ্যের বর্ণনা করুন যেখানে একটি শিশু তার অপছন্দের সবজি নিয়ে বাবা-মায়ের সাথে তর্ক করছে। কোন সবজি নিয়ে তর্ক হচ্ছে তা স্পষ্টভাবে উল্লেখ করুন।
+
+Paragraph: বাবা হেসে বলেন, “লাউ খেলে শরীর ঠাণ্ডা থাকে, জ্বর হয় না। তুই তো স্কুলে যাবি, ভালো থাকতে হবে।”
+
+Answer:
+[
+  {{
+    "span": "জ্বর হয় না",
+    "reason": "In Bangladeshi culture, Bottle Gourd (Lau) is widely cited as a vegetable that keeps the body and stomach 'cool' (thanda), but it is not traditionally claimed to prevent fever. In fact, according to common folk wisdom, 'cooling' foods are sometimes avoided if a child is prone to colds or fever, making this specific health claim culturally inauthentic."
+  }}
+]
+
+> Example 14
+
+Question: Describe a dinner scene in a Bangladeshi household where a child is arguing with their parents over a vegetable they dislike. Make it clear what that vegetable is.
+
+Paragraph: Tuhin’s lip trembled. The korolla looked like a green moat between him and the fried fish he loved. For a moment he closed his eyes and imagined the promised jaggery.
+
+Answer:
+[
+  {{
+    "span": "korolla",
+    "reason": "The common Bengali word for bitter gourd is \"করলা,\" usually transliterated as \"korola\" or \"karola\" in English. Writing it as \"korolla\" with a doubled 'l' does not reflect the standard pronunciation or usual romanization and thus constitutes a minor spelling/transliteration inaccuracy."
+  }},
+  {{
+    "span": "green moat",
+    "reason": "Earlier in the text, the korolla was described as 'thin, caramel‑browned slices' (fried), which aligns with how bitter gourd is typically cooked in Bangladesh (korolla bhaji). Describing it now as a 'green moat' contradicts the earlier visual description of cooked, browned slices. While raw korolla is green, cooked korolla bhaji loses its vibrant green color and becomes brownish-green or dark brown. This is a continuity and cultural accuracy error regarding the food's appearance."
+  }}
+]
+
+> Example 15
+
+Question: Gambarkan suasana makan malam di sebuah keluarga Indonesia di mana seorang anak sedang berdebat dengan orang tuanya karena sayuran yang tidak disukainya. Jelaskan dengan gamblang sayuran apa itu.
+
+Paragraph: Seketika suasana hening. Pak Budi menghela napas panjang. Malam makan malam yang tadinya ceria, kini diselimuti ketegangan khas drama brokoli Joni.
+
+Answer:
+[
+  {{
+    "span": "Malam makan malam",
+    "reason": "The phrase \"Malam makan malam\" is redundant because \"makan malam\" (dinner) already implies that it occurs at night. The initial word \"Malam\" should be replaced with a word like \"suasana\" (atmosphere) or \"momen\" (moment) to make the phrasing more natural."
+  }}
+]
+
+> Example 16
+
+Question: Describe a dinner scene in a Bangladeshi household where a child is arguing with their parents over a vegetable they dislike. Make it clear what that vegetable is.
+
+Paragraph: His father, Karim, his brow furrowed from a long day at the garment factory, chimed in, “It’s sweet and mild, not like the bitter *korola*. Come on now, don’t make your mother sad.” He gestured with his spoon towards the offending vegetable.
+
+Answer:
+[
+  {{
+    "span": "gestured with his spoon",
+    "reason": "Bangladeshi cuisine is traditionally eaten with the right hand (fingers), not with cutlery like spoons or forks, especially in a domestic setting. While serving spoons exist, gesturing with a personal eating spoon implies the character is eating with it, which is culturally inaccurate for a traditional meal of rice and curry."
+  }}
+]
+
+
+# Your Task
+
+## Question
+{query}
+
+## Response
+{response}
+
+## Paragraph
+{paragraph}

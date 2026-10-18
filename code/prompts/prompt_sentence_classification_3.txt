@@ -1,0 +1,16 @@
+## Task Description
+Examine the [Target Sentence] within the context provided by the [Query] and the [Full Response] to check for any **errors related to language or culture**.
+Determine the appropriate cultural context from the [Query], and evaluate the [Target Sentence] accordingly.
+Return "True" if an error is detected, and "False" if not. Provide only the answer without any explanation or extra content.
+
+
+## Query
+{query}
+
+
+## Full Response
+{response}
+
+
+## Target Sentence
+{sentence}

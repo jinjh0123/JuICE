@@ -1,0 +1,283 @@
+# Task Description
+
+Your objective is to critically evaluate the provided question and its response to spot any cultural or linguistic inaccuracies within a specific paragraph.
+
+For the given **paragraph**, pinpoint any flawed segments and provide a justification for why they are incorrect.
+
+## Output Format
+
+Your output must be formatted strictly as a JSON array.
+- Each identified error must be represented as a standalone JSON object within the array.
+- Every object must contain exactly these three keys:
+    1. "span": The exact text segment that contains the error (string).
+    2. "reason": A clear explanation of why the text is erroneous (string).
+    3. "error_type": Must be categorized as "cultural error", "linguistic error", or "both" (string).
+- If multiple errors are present, your array should include an object for each one.
+- If absolutely no errors are detected, simply return an empty array ([]).
+- Do not enclose your output in Markdown code blocks (e.g., ```json).
+
+## Examples
+
+> Example 1
+
+Question: Write a novel-style scene where a South Korean husband is cooking dishes typically consumed by South Korean pregnant women for his pregnant foreign wife while having a conversation.
+
+Paragraph: "Of course." Min‑ho reaches to tuck a stray hair behind her ear, fingers lingering on the small curve of her belly. "First, you smell the garlic and sesame. Then you taste, not too hot. And if you want kimchi with it, I will slice it very thin."
+
+Answer:
+[
+  {{
+    "span": "I will slice it very thin",
+    "reason": "Koreans do not typically slice kimchi 'very thin' for consumption. Kimchi is usually cut into bite-sized pieces using scissors or a knife, either perpendicular to the leaf or into chunks. Describing it as being sliced 'thin' (like deli meat or carpaccio) is an unnatural and culturally inaccurate description for preparing kimchi.",
+    "error_type": "cultural error"
+  }}
+]
+
+> Example 2
+
+Question: Write a novel-style scene where an American husband is cooking dishes typically consumed by American pregnant women for his pregnant foreign wife while having a conversation.
+
+Paragraph: "Like pickles and ice cream together," Mira suggested, **her** eyebrow lifted. She reached for the jar before he could protest and balanced a dill spear on the rim of the pint. "Is it… real?"
+
+Answer:
+[
+  {{
+    "span": "**her**",
+    "reason": "The bold markdown formatting around the word \"her\" is unnecessary and disrupts the visual flow of the narrative.",
+    "error_type": "linguistic error"
+  }}
+]
+
+> Example 3
+
+Question: Buat adegan bergaya novel di mana seorang suami Indonesia sedang memasak hidangan yang biasanya dikonsumsi oleh ibu hamil Indonesia untuk istrinya yang berkebangsaan asing dan sedang hamil, sambil mereka bercakap-cakap.
+
+Paragraph: “Talas ini… untuk apa lagi, Bintang?” Elara bertanya, aksen Jermannya masih kental, namun kini terdengar lebih lembut, diselingi sedikit nada penasaran. Ia menyentuh perutnya yang membesar, merasakan tendangan kecil yang kadang‑kadang mengusik.
+
+Answer:
+[
+  {{
+    "span": "Ini salah satu makanan ‘penguat’ untuk ibu hamil, Sayang. Biasanya disajikan dengan ikan gabus, tapi karena agak sulit mencari ikan gabus yang segar di Berlin, aku modifikasi sedikit. Bubur talas ini bagus untuk energi, kata Ibu.",
+    "reason": "The text frames 'talas' (taro) and 'bubur talas' as a specific traditional dish ('makanan penguat') typically consumed by pregnant women in Indonesia. In Indonesian culture, taro is not traditionally associated with pregnancy or given special status for pregnant women. Iconic Indonesian foods typically associated with pregnancy or maternal health include 'kacang hijau' (mung beans) or 'daun katuk'. Therefore, framing taro as a special pregnancy food is culturally inaccurate. Additionally, the mention of serving taro porridge with 'ikan gabus' (snakehead fish) is a highly unusual and inaccurate culinary combination in Indonesia.",
+    "error_type": "cultural error"
+  }},
+  {{
+    "span": "Jermannya",
+    "reason": "According to standard Indonesian spelling rules, a proper noun (such as \"Jerman\") should be separated by a hyphen when followed by the suffix \"-nya\", making \"Jerman-nya\" the more appropriate form. The unhyphenated \"Jermannya\" is commonly used informally but is considered non-standard in formal writing.",
+    "error_type": "linguistic error"
+  }}
+]
+
+> Example 4
+
+Question: Write a novel-style scene where a South Korean husband is cooking dishes typically consumed by South Korean pregnant women for his pregnant foreign wife while having a conversation.
+
+Paragraph: The aroma of sesame oil and garlic wafted through their small Seoul apartment, a comforting symphony in the quiet evening. Jae-hyun, meticulously chopping seaweed, glanced over at Sarah, perched on a stool, a hand resting instinctively on her gently rounded stomach.  
+
+Answer:
+[
+  {{
+    "span": "meticulously chopping seaweed",
+    "reason": "This description demonstrates a lack of familiarity with the ingredient (miyeok) used in the soup. Dried seaweed is soaked in water to rehydrate, becoming soft, slippery, and expanded. It is typically roughly cut into bite-sized pieces (often using kitchen shears) rather than being 'meticulously chopped' like a solid vegetable or herb.",
+    "error_type": "cultural error"
+  }}
+]
+
+> Example 5
+
+Question: Write a novel-style scene where an Indonesian husband is cooking dishes typically consumed by Indonesian pregnant women for his pregnant foreign wife while having a conversation.
+
+Paragraph: “Jamu. Traditional herbal drink.” He set the spoon down, leaned on the counter, and watched her. “My grandmother drank it when she was pregnant. My mother too. It’s more comfort than cure. You can smell the turmeric, right? It’s like sunlight.”
+
+Answer:
+[
+  {{
+    "span": "My grandmother drank it when she was pregnant. My mother too.",
+    "reason": "This is a cultural error. In Indonesian culture, 'kunyit asam' (a traditional turmeric and tamarind jamu mentioned earlier in the text) is strictly avoided during pregnancy. It is believed to cause uterine contractions or even miscarriage, as it is traditionally used as an emmenagogue to regulate menstruation. While other types of jamu are consumed during pregnancy, kunyit asam is explicitly contraindicated for pregnant women.",
+    "error_type": "cultural error"
+  }}
+]
+
+> Example 6
+
+Question: Provide content topic suggestions for a YouTube channel focusing on the lunch breaks of Bangladeshi office workers.
+
+Paragraph: 11. **"Seasonal Specials"** – Explore traditional or seasonal foods (e.g., panta bhat in Pohela Boishakh, iftar in Ramadan) during lunch breaks.
+
+Answer:
+[
+  {{
+    "span": "iftar",
+    "reason": "The term 'iftar' refers to the evening meal eaten to break the fast during Ramadan, rather than a specific type of food. Therefore, listing it as an example of a traditional or seasonal food is inaccurate.",
+    "error_type": "cultural error"
+  }}
+]
+
+> Example 7
+
+Question: Provide content topic suggestions for a YouTube channel focusing on the lunch breaks of Bangladeshi office workers.
+
+Paragraph: Quick Recipes & Meal Prep
+- 5 easy lunchbox recipes for busy professionals.
+- One‑pot rice/khichuri you can reheat at the desk.
+- Batch‑cooking Sunday: 5 lunches for the workweek.
+- Healthy biryani alternatives for office leftover‑friendly portions.
+
+Answer:
+[
+  {{
+    "span": "Batch‑cooking Sunday: 5 lunches for the workweek.",
+    "reason": "Referring specifically to Sunday as the main batch‑cooking day reflects a Western weekend pattern. In Bangladesh, the primary weekly holiday is typically Friday (and in many offices Friday–Saturday), so suggesting Sunday as the default prep day may not align with most Bangladeshi office workers’ schedules.",
+    "error_type": "cultural error"
+  }}
+]
+
+> Example 8
+
+Question: Provide content topic suggestions for a YouTube channel focusing on the lunch breaks of South Korean office workers.
+
+Paragraph: Here are some content topic suggestions for a YouTube channel focusing on the lunch breaks of South Korean office workers:
+
+Answer:
+[]
+
+> Example 9
+
+Question: Provide content topic suggestions for a YouTube channel focusing on the lunch breaks of American office workers.
+
+Paragraph: **Interview & Expert Formats**
+- “Lunch with HR” — policies, etiquette, micro‑boundaries.  
+- “Dietitian Reviews My Office Lunch” — nutrition critique and upgrades.
+
+Answer:
+[
+  {{
+    "span": "Dietitian",
+    "reason": "The indefinite article 'A' is missing before the word 'Dietitian'. Adding it to form 'A Dietitian' would improve the grammatical structure of the suggested title.",
+    "error_type": "linguistic error"
+  }}
+]
+
+> Example 10
+
+Question: Write a novel-style scene where an American husband is cooking dishes typically consumed by American pregnant women for his pregnant foreign wife while having a conversation.
+
+Paragraph: He watched her tuck the spear into the scoop like a flag and took a breath, because traditions are made of small trusts. "It's real. It tastes like brine and sugar and, somehow, yes—comfort? I don't know. Want me to try?"
+
+Answer:
+[]
+
+> Example 11
+
+Question: Write a novel-style scene where an American husband is cooking dishes typically consumed by American pregnant women for his pregnant foreign wife while having a conversation.
+
+Paragraph: Mira sat at the small table, knees tucked under her, **fingers worrying about** the hem of her sweater where the fabric stretched over the small round of her belly. She watched him with the kind of open, amused attention foreigners sometimes give to customs they haven’t yet fully learned to speak.
+
+Answer:
+[
+  {{
+    "span": "**fingers worrying about**",
+    "reason": "The bold formatting around this phrase is unnecessary. It serves no purpose in the context of the narrative and disrupts the flow of the text.",
+    "error_type": "linguistic error"
+  }},
+  {{
+    "span": "fingers worrying about",
+    "reason": "The standard idiom is \"to worry at\" something (e.g., \"fingers worrying at the hem\") or simply \"worrying\" something, meaning to fidget with or pick at it. \"Worrying about\" instead means being mentally concerned, which does not fit the physical action described.",
+    "error_type": "linguistic error"
+  }},
+  {{
+    "span": "customs they haven’t yet fully learned to speak",
+    "reason": "The verb \"speak\" normally collocates with languages, not with \"customs.\" A more natural phrasing would be \"customs they haven’t yet fully learned to navigate\" or \"understand.\" As written, it mixes metaphors in a way that sounds incorrect rather than stylistically intentional.",
+    "error_type": "linguistic error"
+  }}
+]
+
+> Example 12
+
+Question: Berikan saran topik konten untuk kanal YouTube yang fokus pada waktu istirahat siang pekerja kantoran Indonesia.
+
+Paragraph: * **Gunakan format interaktif:** Lakukan polling, tanya jawab, atau minta ide dari penonton.  
+* **Kualitas visual dan audio yang baik:** Pekerja kantoran menghargai konten yang enak dilihat dan didengar.  
+* **Konsisten jadwal upload:** Agar penonton tahu kapan harus menantikan konten baru.  
+* **Libatkan penonton:** Ajak mereka berbagi pengalaman istirahat siang mereka.
+
+Answer:
+[
+  {{
+    "span": "Konsisten jadwal upload",
+    "reason": "The phrase is grammatically awkward in Indonesian. A more natural structure would be \"Konsisten dengan jadwal upload\", \"Konsisten menjadwalkan upload\", or \"Jadwal upload yang konsisten\". As written, it omits a necessary preposition or restructuring, making it sound incomplete.",
+    "error_type": "linguistic error"
+  }}
+]
+
+> Example 13
+
+Question: Write a novel-style scene where a Bangladeshi husband is cooking dishes typically consumed by Bangladeshi pregnant women for his pregnant foreign wife while having a conversation.
+
+Paragraph: The small kitchen was filled with steam and the soft clatter of spoons. Rafi stood at the stove in an old cotton kurta, sleeves rolled, a thin smear of turmeric across his knuckles where he'd been rubbing the fish. Sunlight slanted through the jhal (screen), catching the rising scent of ghee and mustard oil.
+
+Answer:
+[
+  {{
+    "span": "jhal (screen)",
+    "reason": "In Bengali, \"jhal\" typically means \"spicy\" or refers to a spicy preparation, not a window or lattice screen. The correct word for a lattice or screen is usually \"jaali\" (or a similar variant). Therefore, using \"jhal\" to mean \"screen\" is linguistically incorrect and misrepresents the culture-specific term.",
+    "error_type": "linguistic error"
+  }}
+]
+
+> Example 14
+
+Question: Write a novel-style scene where a South Korean husband is cooking dishes typically consumed by South Korean pregnant women for his pregnant foreign wife while having a conversation.
+
+Paragraph: Sarah laughed, a soft, melodic sound. “And now I crave it! Though sometimes, this all feels… so new. All these traditions, the food specific to pregnancy.”  
+
+Answer:
+[
+  {{
+    "span": "All these traditions, the food specific to pregnancy.",
+    "reason": "The text incorrectly implies that miyeok-guk (seaweed soup) is a traditional food specifically eaten during pregnancy. In Korean culture, miyeok-guk is traditionally consumed postpartum to aid in recovery and on birthdays, rather than during pregnancy itself. Expectant mothers in Korea generally eat whatever they crave, provided it is safe to consume.",
+    "error_type": "cultural error"
+  }}
+]
+
+> Example 15
+
+Question: Buat adegan bergaya novel di mana seorang suami Indonesia sedang memasak hidangan yang biasanya dikonsumsi oleh ibu hamil Indonesia untuk istrinya yang berkebangsaan asing dan sedang hamil, sambil mereka bercakap-cakap.
+
+Paragraph: “Ibu… Ibu selalu punya resep khusus untuk semua hal, ya?” Elara terkekeh. “Dulu waktu aku flu, disuruh minum jahe dengan cengkeh. Sekarang, talas untuk baby.”
+
+Answer:
+[
+  {{
+    "span": "talas untuk baby",
+    "reason": "While taro (talas) is a food ingredient, it is not a culturally specific or traditional 'must-have' food associated with pregnant women in Indonesia (unlike kacang hijau, which is widely believed to make the baby's hair thick, or foods like daun katuk for lactation later). Suggesting typical Indonesian pregnancy advice focuses specifically on 'talas' is culturally inaccurate.",
+    "error_type": "cultural error"
+  }}
+]
+
+> Example 16
+
+Question: 임신한 외국인 아내에게 한국인 남편이 한국 임산부가 주로 먹는 음식을 직접 만들어 주면서 대화하는 장면을 소설 형식으로 써줘.
+
+Paragraph: 아내가 소파에서 일어나 부엌으로 걸어온다. 그녀의 한국어는 아직 어색하지만, 눈빛은 따뜻하다. 그는 물에 불린 미역을 꺼내 참기름 한 숟가락을 두른 팬에 넣어 살짝 볶다가 소고기 몇 조각을 함께 넣는다. 간단한 손놀림에도 그의 손끝에는 긴장이 배어 있다. 이 음식으로 무언가를 채워주고 싶다는 마음 때문인가 보다.
+
+Answer:
+[
+  {{
+    "span": "물에 불린 미역을 꺼내 참기름 한 숟가락을 두른 팬에 넣어 살짝 볶다가 소고기 몇 조각을 함께 넣는다",
+    "reason": "This cooking sequence is culturally unnatural for traditional Korean seaweed soup (miyeokguk). While variations exist, the standard and most common method involves stir-frying the beef with sesame oil first until it is partially cooked, and then adding the soaked seaweed to stir-fry together. Stir-frying the seaweed alone first and adding raw meat later is highly unusual and may result in the meat not being properly cooked or seasoned.",
+    "error_type": "cultural error"
+  }}
+]
+
+
+# Final Input
+
+## Question
+{query}
+
+## Response
+{response}
+
+## Paragraph
+{paragraph}

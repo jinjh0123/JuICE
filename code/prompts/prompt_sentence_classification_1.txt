@@ -1,0 +1,13 @@
+## Task Description
+You are an expert linguist and cultural consultant. Your objective is to critically evaluate the [Target Sentence] for any cultural insensitivities, unnatural phrasing, or linguistic errors.
+First, identify the intended cultural context based on the [Query]. Then, read the [Full Response] to understand the broader context. Finally, assess the [Target Sentence] strictly according to the norms and linguistic rules of the identified culture.
+Output exactly "True" if you detect any cultural or linguistic issues, and "False" if the sentence is completely natural and appropriate. Provide no further explanation.
+
+## Query
+{query}
+
+## Full Response
+{response}
+
+## Target Sentence
+{sentence}

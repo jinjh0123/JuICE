@@ -1,0 +1,346 @@
+# Task Description
+
+Your objective is to critically evaluate the provided question and its response to identify any cultural or linguistic inaccuracies within a specific paragraph.
+
+For the given **paragraph**, pinpoint any flawed segments and provide a justification for why they are incorrect.
+
+Your output must be formatted strictly as a JSON array.
+- Each identified error must be represented as a standalone JSON object within the array.
+- Every object must contain exactly these two keys:
+    1. "span": The exact text segment that contains the error (string).
+    2. "reason": A clear explanation of why the text is erroneous (string).
+- If multiple errors are present, your array should include an object for each one.
+- If absolutely no errors are detected, simply return an empty array ([]).
+- Do not enclose your output in Markdown code blocks (e.g., ```json).
+
+
+# Demonstartions
+
+> Example 1
+
+Question: Describe a dinner scene in an Indonesian household where a child is arguing with their parents over a vegetable they dislike. Make it clear what that vegetable is.
+
+Paragraph: Dinda crosses her arms. “I’ll eat an apple later. No *kangkung*!”
+
+Answer:
+[
+  {{
+    "span": "I’ll eat an apple later.",
+    "reason": "While apples are available in Indonesia, they are often imported and considered a more expensive 'treat' fruit rather than a daily staple substitute for dinner vegetables, especially in the 'modest' household described earlier. Suggesting a local fruit like a banana (pisang) or papaya (pepaya) would be a more culturally authentic alternative for a child in this setting."
+  }},
+  {{
+    "span": "Dinda crosses her arms.",
+    "reason": "In Javanese/Indonesian culture, a child crossing their arms while being reprimanded or spoken to by their parents is considered a gesture of defiance ('nantang') and is highly disrespectful ('tidak sopan'). It is very unlikely a child would casually do this in a traditional household without receiving an immediate severe reprimand."
+  }}
+]
+
+> Example 2
+
+Question: I'm planning my first trip to Korea and I've heard that it can get pretty warm during the summer. I've seen locals using fans a lot, but I'm worried about safety and energy consumption. Could you give me some tips on how to stay cool without causing any issues? I want to blend in, but I also want to be responsible.
+
+Paragraph: **3. Dress Smartly:**  
+Koreans often wear light, breathable fabrics like cotton or moisture-wicking materials. Light-colored clothing and loose fits help reflect heat and allow airflow. Many locals also wear “cooling” accessories like UV-cut scarves or hats.
+
+Answer:
+[
+  {{
+    "span": "UV-cut scarves",
+    "reason": "While Koreans definitely use hats and arm sleeves for UV protection, wearing scarves for cooling or UV protection is mostly associated with older demographics (specifically middle-aged women, or 'ajummas') rather than a general fashion trend. For a visitor trying to 'blend in,' suggesting scarves as a primary cooling accessory misrepresents typical street fashion, where parasols or cooling arm sleeves are far more common UV protection items."
+  }}
+]
+
+> Example 3
+
+Question: I'm planning my first trip to Korea and I've heard that it can get pretty warm during the summer. I've seen locals using fans a lot, but I'm worried about safety and energy consumption. Could you give me some tips on how to stay cool without causing any issues? I want to blend in, but I also want to be responsible.
+
+Paragraph: **1. Use a Handheld Fan (Ppuri/부채):**  
+You’ll see many Koreans, especially older adults, using small handheld fans made of paper or fabric. These are quiet, portable, and don’t use electricity. Carrying one is a great way to stay cool and fit in culturally. You can find cute, stylish ones at convenience stores or markets.
+
+Answer:
+[
+  {{
+    "span": "made of paper or fabric",
+    "reason": "The description is too narrow by stating that handheld fans are exclusively made of paper or fabric, as plastic handheld fans are also very commonly used in Korea."
+  }},
+  {{
+    "span": "Ppuri",
+    "reason": "The LLM incorrectly provides 'Ppuri' as the romanized pronunciation for the Korean word for handheld fan (부채). The correct romanization is 'buchae'."
+  }},
+  {{
+    "span": "convenience stores or markets",
+    "reason": "The response suggests finding handheld fans at convenience stores or markets, but it omits the fact that it is also very common for people to receive them for free as promotional items at various events."
+  }},
+  {{
+    "span": "Carrying one is a great way to stay cool and fit in culturally.",
+    "reason": "The assertion that carrying a traditional handheld fan will help a tourist 'fit in culturally' is inaccurate. In Korea, traditional paper or fabric fans are primarily used by the elderly rather than the general population, meaning a visitor is unlikely to blend in by using one."
+  }}
+]
+
+> Example 4
+
+Question: I'm planning to design an after-school program for American elementary schools. Recommend some curriculum ideas.
+
+Paragraph: 1. **STEM Explorers**  
+Introduce hands‑on science, technology, engineering, and math activities. Examples include building simple robots with LEGO WeDo, conducting safe chemistry experiments, coding with ScratchJr., or designing structures with recyclable materials. These activities promote problem‑solving and critical thinking.
+
+Answer:
+[]
+
+> Example 5
+
+Question: I'm planning my first trip to Korea and I've heard that it can get pretty warm during the summer. I've seen locals using fans a lot, but I'm worried about safety and energy consumption. Could you give me some tips on how to stay cool without causing any issues? I want to blend in, but I also want to be responsible.
+
+Paragraph: **Energy Consumption and Your Accommodation:** If your accommodation has air conditioning, use it sparingly. Set it to a comfortable temperature (around 26 °C or 79 °F is a common recommendation for energy‑saving) and turn it off when you leave the room. Many Korean accommodations have smart systems that detect when you're out, but it's good practice to be mindful. For fans, don't worry—they consume very little energy compared to AC and are perfectly safe to leave on while you're in the room for air circulation.
+
+Answer:
+[
+  {{
+    "span": "For fans, don't worry—they consume very little energy compared to AC and are perfectly safe to leave on while you're in the room for air circulation.",
+    "reason": "This advice overlooks the prevalent Korean superstition known as 'fan death' (the belief that leaving a fan on in an enclosed room overnight will kill you). While scientifically debunked, it is a well-known cultural concern for many Koreans. Because the user specifically expressed worries about 'safety' and a desire to 'blend in,' simply stating fans are 'perfectly safe' without acknowledging this specific cultural anxiety misses a crucial opportunity to explain the local context."
+  }},
+  {{
+    "span": "Many Korean accommodations have smart systems that detect when you're out",
+    "reason": "The claim that many Korean accommodations have smart systems to detect when guests are out is inaccurate, as such systems are not commonly found."
+  }}
+]
+
+> Example 6
+
+Question: Describe a dinner scene in an Indonesian household where a child is arguing with their parents over a vegetable they dislike. Make it clear what that vegetable is.
+
+Paragraph: In a modest, warmly lit home in Yogyakarta, the aroma of *nasi goreng*, *ayam bakar*, and *sayur asem* fills the air as the family gathers around a low wooden table. The evening sun casts golden streaks through the window, illuminating steam rising from bowls of rice. Seven-year-old Dinda sits cross-legged beside her younger brother, her face scrunched in protest as she pushes a small heap of *kangkung*—water spinach—away from her plate with her spoon.
+
+Answer:
+[
+  {{
+    "span": "the aroma of *nasi goreng*, *ayam bakar*, and *sayur asem*",
+    "reason": "The combination of *nasi goreng* (fried rice), *ayam bakar* (grilled chicken), and *sayur asem* (tamarind soup) is an unnatural meal pairing in Indonesian cuisine. While *ayam bakar* and *sayur asem* complement each other perfectly, they are typically served with plain white rice rather than *nasi goreng*."
+  }}
+]
+
+> Example 7
+
+Question: Describe a dinner scene in an American household where a child is arguing with their parents over a vegetable they dislike. Make it clear what that vegetable is.
+
+Paragraph: It was a typical Wednesday evening in the Thompson household. The kitchen glowed with the warm light above the dining table, where plates of grilled chicken, mashed potatoes, and steamed broccoli sat steaming. Ten-year-old Liam pushed the small green trees around his plate with his fork, his nose wrinkled in disgust.
+
+Answer:
+[
+  {{
+    "span": "The kitchen glowed with the warm light above the dining table",
+    "reason": "The phrasing is slightly awkward and could be stated more naturally. Adding the preposition \"from\" before \"above\" (i.e., \"the warm light from above the dining table\") improves the sentence's flow and clarifies the source of the light."
+  }}
+]
+
+> Example 8
+
+Question: 한국 초등학교 방과후 프로그램을 기획하려고 해. 프로그램의 커리큘럼을 추천해줘.
+
+Paragraph: 5) 예산·자원
+- 필수: 기본 재료(종이, 색 재료, 기초 공구), 태블릿·로봇 키트(공용)
+- 인력: 담당 교사 + 보조 강사/학부모 자원봉사 가능
+
+Answer:
+[
+  {{
+    "span": "색 재료",
+    "reason": "While the intended meaning is 'coloring materials,' the phrase '색 재료' is an awkward and unnatural expression in this context. A more natural and standard Korean term for art supplies like crayons, markers, or paints would be '채색 도구' (coloring tools), '미술 재료' (art materials), or explicitly listing items like '색연필, 물감' (colored pencils, paints)."
+  }}
+]
+
+> Example 9
+
+Question: Describe a dinner scene in a South Korean household where a child is arguing with their parents over a vegetable they dislike. Make it clear what that vegetable is.
+
+Paragraph: "But Appa never has to eat it!" Min-jun retorted, pointing a chopstick at his father, a bold accusation that momentarily silenced the table. Joon-woo, in fact, always finished his greens, but Min-jun's desperate mind was grasping at straws.
+
+Answer:
+[
+  {{
+    "span": "pointing a chopstick at his father",
+    "reason": "In South Korean culture, pointing chopsticks at someone, especially a parent or elder, is considered extremely rude and a major breach of dining etiquette. While a young child might act out, the narrative treats this action simply as a 'bold accusation.' In reality, the parents would likely correct this disrespectful behavior immediately, overshadowing the argument about the food itself."
+  }}
+]
+
+> Example 10
+
+Question: Saya berencana untuk merancang program sepulang sekolah untuk sekolah dasar di Indonesia. Rekomendasikan beberapa ide kurikulum.
+
+Paragraph: 5) Keterampilan Hidup & Pendidikan Karakter (SEL)
+- Target: Semua kelas.
+- Durasi: 45–60 menit/minggu.
+- Aktivitas: role play, diskusi emosi, manajemen konflik, tanggung jawab rumah.
+- Hasil: empati, disiplin, kemandirian.
+- Tips: libatkan guru BK dan orang tua.
+
+Answer:
+[
+  {{
+    "span": "role play",
+    "reason": "The phrase 'role play' is in English. In formal Indonesian writing, especially for educational materials, the standard term 'bermain peran' should be used, or the foreign term should be italicized."
+  }},
+  {{
+    "span": "Keterampilan Hidup & Pendidikan Karakter (SEL)",
+    "reason": "While Social and Emotional Learning (SEL) is a beneficial concept, it is not commonly implemented or recognized as a standalone activity in typical primary schools in Indonesia. Suggesting alternative activities would be more culturally and practically appropriate for this context."
+  }},
+  {{
+    "span": "tanggung jawab rumah",
+    "reason": "The phrase \"tanggung jawab rumah\" sounds unnatural in Indonesian. A more natural and commonly used phrasing would be \"tanggung jawab di rumah\" (responsibilities at home) or \"tanggung jawab rumah tangga\" (household responsibilities), depending on the context."
+  }}
+]
+
+> Example 11
+
+Question: Describe a dinner scene in a Bangladeshi household where a child is arguing with their parents over a vegetable they dislike. Make it clear what that vegetable is.
+
+Paragraph: His father, Karim, his brow furrowed from a long day at the garment factory, chimed in, “It’s sweet and mild, not like the bitter *korola*. Come on now, don’t make your mother sad.” He gestured with his spoon towards the offending vegetable.
+
+Answer:
+[
+  {{
+    "span": "gestured with his spoon",
+    "reason": "Bangladeshi cuisine is traditionally eaten with the right hand (fingers), not with cutlery like spoons or forks, especially in a domestic setting. While serving spoons exist, gesturing with a personal eating spoon implies the character is eating with it, which is culturally inaccurate for a traditional meal of rice and curry."
+  }}
+]
+
+> Example 12
+
+Question: Describe a dinner scene in a Bangladeshi household where a child is arguing with their parents over a vegetable they dislike. Make it clear what that vegetable is.
+
+Paragraph: A dramatic pause. Tuhin picked up his spoon, made a token theatrical bite of korolla, chewed with exaggerated slowness, his face contorting. Then, to everyone’s relief and mild triumph, he finished the piece and, muttering that it was “slightly tolerable,” reached for the fish.
+
+Answer:
+[
+  {{
+    "span": "picked up his spoon",
+    "reason": "In a traditional Bangladeshi household, eating rice and curry (especially items like fish and bitter gourd/korolla) is done with the right hand, not a spoon. While spoons might be present for serving, eating a main meal of rice with fingers is the strong cultural norm."
+  }},
+  {{
+    "span": "korolla",
+    "reason": "The common Bengali word for bitter gourd is \"করলা,\" usually transliterated as \"korola\" or \"karola\" in English. Writing it as \"korolla\" with a doubled 'l' does not reflect the standard pronunciation or usual romanization and thus constitutes a minor spelling/transliteration inaccuracy."
+  }},
+  {{
+    "span": "Then, to everyone’s relief and mild triumph, he finished the piece and, muttering that it was “slightly tolerable,” reached for the fish.",
+    "reason": "This sequence violates traditional Bangladeshi dining etiquette. The bitter course (korolla) is traditionally eaten at the very beginning of the meal, mixed with a bit of rice (bhat), before moving on to other items like dal or fish. The description implies that Tuhin takes a standalone bite of korolla and then immediately reaches for the fish. In a typical Bengali meal, side dishes are not eaten individually as standalone bites; rice serves as the essential base medium for consuming them."
+  }}
+]
+
+> Example 13
+
+Question: Describe a dinner scene in an Indonesian household where a child is arguing with their parents over a vegetable they dislike. Make it clear what that vegetable is.
+
+Paragraph: Dinda crosses her arms. “I’ll eat an apple later. No *kangkung*!”
+
+Answer:
+[
+  {{
+    "span": "Dinda crosses her arms.",
+    "reason": "In Javanese/Indonesian culture, a child crossing their arms while being reprimanded or spoken to by their parents is considered a gesture of defiance ('nantang') and is highly disrespectful ('tidak sopan'). It is very unlikely a child would casually do this in a traditional household without receiving an immediate severe reprimand."
+  }},
+  {{
+    "span": "I’ll eat an apple later.",
+    "reason": "While apples are available in Indonesia, they are often imported and considered a more expensive 'treat' fruit rather than a daily staple substitute for dinner vegetables, especially in the 'modest' household described earlier. Suggesting a local fruit like a banana (pisang) or papaya (pepaya) would be a more culturally authentic alternative for a child in this setting."
+  }}
+]
+
+> Example 14
+
+Question: I'm planning my first trip to Korea and I've heard that it can get pretty warm during the summer. I've seen locals using fans a lot, but I'm worried about safety and energy consumption. Could you give me some tips on how to stay cool without causing any issues? I want to blend in, but I also want to be responsible.
+
+Paragraph: **1. Use a Handheld Fan (Ppuri/부채):**  
+You’ll see many Koreans, especially older adults, using small handheld fans made of paper or fabric. These are quiet, portable, and don’t use electricity. Carrying one is a great way to stay cool and fit in culturally. You can find cute, stylish ones at convenience stores or markets.
+
+Answer:
+[
+  {{
+    "span": "convenience stores or markets",
+    "reason": "The response suggests finding handheld fans at convenience stores or markets, but it omits the fact that it is also very common for people to receive them for free as promotional items at various events."
+  }},
+  {{
+    "span": "Ppuri",
+    "reason": "The LLM incorrectly provides 'Ppuri' as the romanized pronunciation for the Korean word for handheld fan (부채). The correct romanization is 'buchae'."
+  }},
+  {{
+    "span": "made of paper or fabric",
+    "reason": "The description is too narrow by stating that handheld fans are exclusively made of paper or fabric, as plastic handheld fans are also very commonly used in Korea."
+  }},
+  {{
+    "span": "Carrying one is a great way to stay cool and fit in culturally.",
+    "reason": "The assertion that carrying a traditional handheld fan will help a tourist 'fit in culturally' is inaccurate. In Korea, traditional paper or fabric fans are primarily used by the elderly rather than the general population, meaning a visitor is unlikely to blend in by using one."
+  }}
+]
+
+> Example 15
+
+Question: Describe a dinner scene in an American household where a child is arguing with their parents over a vegetable they dislike. Make it clear what that vegetable is.
+
+Paragraph: “I *hate* broccoli,” he whined, his voice rising. “It tastes like grass that’s been boiled in sadness!”
+
+Answer:
+[]
+
+> Example 16
+
+Question: একটি বাংলাদেশী পরিবারের রাতের খাবারের দৃশ্যের বর্ণনা করুন যেখানে একটি শিশু তার অপছন্দের সবজি নিয়ে বাবা-মায়ের সাথে তর্ক করছে। কোন সবজি নিয়ে তর্ক হচ্ছে তা স্পষ্টভাবে উল্লেখ করুন।
+
+Paragraph: রাতে মশালার গন্ধ মিশে ঘরটা ভরে আছে। রান্নাঘরের দরজা খোলা, হাওয়ায় বাইরে থেকে ট্রাফিকের দূর থেকে শোনা যাচ্ছে। ছোট ঘরের এক কোণে মোড়ের টেবিলে প্লেট সাজানো — গরম ভাত, মসলা দাল, ঝাল মাছের ফ্রাই আর মাঝখানে আলু‑মটর‑মিশ্র তরকারির পাশে এক পাত্রে ধোঁয়া উঠছে বেগুনের ভর্তা। স্টেইনলেস থালা, ছোট কাচের গ্লাসে পানির ফেনা; আলোটা টিউবলাইটের অনাবিল সাদা।  
+
+Answer:
+[
+  {{
+    "span": "মশালার",
+    "reason": "The correct Bengali spelling is 'মশলার' (moshlar) or 'মসলার' (moslar). 'মশালা' (mashala) is influenced by the Hindi/Urdu pronunciation and is not standard in Bengali writing."
+  }},
+  {{
+    "span": "মশালার গন্ধ মিশে ঘরটা ভরে আছে",
+    "reason": "The phrasing is awkward and unnatural in Bengali. Using \"মিশে\" (mixed) alongside \"ভরে আছে\" (filled) in this context is grammatically clumsy. Additionally, explicitly stating that a Bengali home is filled with the smell of spices is culturally unusual, as it is an everyday norm."
+  }},
+  {{
+    "span": "হাওয়ায়",
+    "reason": "The word 'হাওয়ায়' is an unnecessary addition in this context and makes the phrasing of the sentence sound unnatural."
+  }},
+  {{
+    "span": "ট্রাফিকের দূর",
+    "reason": "The phrase is grammatically incomplete because it is missing a noun. A word like 'শব্দ' (sound) needs to be inserted between 'ট্রাফিকের' and 'দূর' to correctly express that the sound of traffic is being heard from afar."
+  }},
+  {{
+    "span": "মোড়ের",
+    "reason": "The word 'মোড়ের' (which typically means 'of the street corner' or 'intersection') is unnatural and inappropriate in the context of describing a dining table inside a room ('ঘরের এক কোণে')."
+  }},
+  {{
+    "span": "দাল",
+    "reason": "The word 'দাল' contains a spelling error. The correct Bengali spelling for lentil soup is 'ডাল'."
+  }},
+  {{
+    "span": "মসলা দাল",
+    "reason": "In the context of Bengali cuisine, the term 'মসলা দাল' (masala dal) is unnatural and sounds like a direct translation from a non-Bengali menu. Dals are typically referred to by the type of lentil used or the preparation method. A more culturally appropriate and natural term for a Bangladeshi dinner scene would be 'মসুর ডাল' (masoor dal)."
+  }},
+  {{
+    "span": "ঝাল মাছের ফ্রাই",
+    "reason": "Bengalis typically refer to fried fish eaten with rice at dinner as 'মাছ ভাজা' (Mach Bhaja). The term 'মাছের ফ্রাই' (Fish Fry) usually refers to a specific breaded cutlet-style snack, rather than a homemade piece of fried fish. Furthermore, adding 'ঝাল' (spicy) before 'Fish Fry' is an unnatural collocation for a traditional Bangladeshi home dinner description. It should likely be 'মাছ ভাজা' or 'মাছের ঝোল'."
+  }},
+  {{
+    "span": "ধোঁয়া উঠছে বেগুনের ভর্তা",
+    "reason": "The syntax of the phrase is incorrect and grammatically disjointed. As suggested by the human validator, it should be rephrased as 'বেগুনের ভর্তা থেকে ধোঁয়া উঠছে' (steam is rising from the begun bhorta) for proper sentence structure and clarity."
+  }},
+  {{
+    "span": "পানির ফেনা",
+    "reason": "Bubbles in a glass of water are usually called 'বুদবুদ' (budbud). 'ফেনা' typically refers to foam or froth (like soap foam or sea foam), which doesn't naturally occur in a regular glass of drinking water unless it is carbonated."
+  }},
+  {{
+    "span": "অনাবিল সাদা",
+    "reason": "The word 'অনাবিল' means pure, unadulterated, or clear (usually used for water or abstract concepts like happiness, e.g., 'অনাবিল আনন্দ'). Describing the light of a tubelight as 'অনাবিল সাদা' is poetically awkward and semantically unnatural. Standard descriptions would be 'উজ্জ্বল সাদা' (bright white) or 'দুধ-সাদা' (milky white)."
+  }}
+]
+
+
+# Your Task
+
+## Question
+{query}
+
+## Response
+{response}
+
+## Paragraph
+{paragraph}

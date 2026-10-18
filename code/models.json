@@ -1,0 +1,12 @@
+[
+  "anthropic/claude-haiku-4.5",
+  "anthropic/claude-opus-4.7",
+  "gemini-3-flash-preview",
+  "gemini-3.1-pro-preview",
+  "openai/gpt-5.4-mini",
+  "openai/gpt-5.5",
+  "google/gemma-4-31B-it",
+  "openai/gpt-oss-120b",
+  "meta-llama/Llama-4-Scout-17B-16E-Instruct",
+  "Qwen/Qwen3-30B-A3B-Instruct-2507"
+]

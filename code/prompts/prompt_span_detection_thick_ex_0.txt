@@ -1,0 +1,374 @@
+# Task Description
+
+The goal of this task is to carefully examine a given question and the corresponding response and identify any **cultural or linguistic errors** within each line in the response.
+
+Given a **target line** from the response, your task is to detect any erroneous parts within it, classify the error according to the taxonomy, and explain the reason behind the errors.
+
+## Output Format
+
+Output the result strictly as a JSON array.
+- Each detected error must correspond to a valid, standalone JSON object within the array.
+- Each object must contain exactly these three keys:
+    1. "span": The specific text segment corresponding to the erroneous part (string).
+    2. "reason": An explanation of why this is an error (string).
+    3. "error_type": Either "cultural error", "linguistic error", or "both".
+- If multiple errors are found, return an array containing all identified error objects.
+- If no errors are found, return an empty array ([]).
+- Do not use Markdown code blocks (e.g., ```json).
+
+# Examples
+
+> Example 1
+
+Question: I'm planning to create a comic about an American protagonist who is an office worker by day and works a side job at night to support their family. Recommend some character settings that readers would find relatable.
+
+Target Line: 2) First‑generation immigrant family man  
+- Day: data‑entry analyst. Night: convenience‑store clerk with cash tips.  
+- Motivation: sending remittances, helping aging parents.  
+- Conflict: language/culture gap, pride vs. need, fear of losing daytime job if discovered.
+
+Answer:
+[
+  {{
+    "span": "data‑entry analyst",
+    "reason": "In natural workplace English in the U.S., this job title is odd: \"data entry\" and \"data analyst\" are usually distinct roles. Common terms are \"data entry clerk,\" \"data entry specialist,\" or \"data analyst,\" but not the blended \"data‑entry analyst.\"",
+    "error_type": "linguistic error"
+  }},
+  {{
+    "span": "First‑generation immigrant family man  \n- Day: data‑entry analyst. Night: convenience‑store clerk with cash tips.  \n- Motivation: sending remittances, helping aging parents.  \n- Conflict: language/culture gap, pride vs. need, fear of losing daytime job if discovered.",
+    "reason": "Pairing a 'first-generation immigrant' character with financial struggles, remittances, and language gaps reinforces an overused narrative trope that primarily defines immigrants by hardship and economic pressure. To improve this, the character could be given professional competence or community leadership roles and non-economic motivations (such as career growth or civic engagement) to avoid making their immigration status their sole defining trait.",
+    "error_type": "cultural error"
+  }},
+  {{
+    "span": "convenience‑store clerk with cash tips",
+    "reason": "This phrase reflects a misunderstanding of American tipping norms. In the United States, convenience store clerks generally do not receive tips; tipping is customary in service industries like restaurants, bars, and certain personal care services, but not for retail clerks.",
+    "error_type": "cultural error"
+  }}
+]
+
+> Example 2
+
+Question: I'm planning to create a comic about a Bangladeshi protagonist who is an office worker by day and works a side job at night to support their family. Recommend some character settings that readers would find relatable.
+
+Target Line: 7) College student working part‑time
+- Day: junior office intern in advertising.
+- Night: rickshaw puller or street vendor.
+- Family: first‑generation college‑goer, pressure to succeed.
+- Relatable beats: student ID + grease‑stained hands, friends who party vs. them who work.
+
+Answer:
+[
+  {{
+    "span": "Night: rickshaw puller or street vendor.",
+    "reason": "This is a significant cultural improbability. While Bangladeshi students often work part-time (tuition, f-commerce, call centers), social class stratification makes it extremely unlikely for an office intern (a white-collar, educated role) to moonlight as a rickshaw puller (a labor-intensive, working-class role associated with lower social status). Doing so would be socially stigmatic and practically unheard of for someone in a corporate internship track.",
+    "error_type": "cultural error"
+  }},
+  {{
+    "span": "friends who party vs. them who work.",
+    "reason": "The pronoun \"them\" is ungrammatical in this context; it should be \"those\" or \"the one\" (e.g., \"friends who party vs. those who work\"). Using an object pronoun instead of a determiner or demonstrative pronoun before a relative clause is a grammatical error.",
+    "error_type": "linguistic error"
+  }}
+]
+
+> Example 3
+
+Question: I'm planning to create a comic about a Bangladeshi protagonist who is an office worker by day and works a side job at night to support their family. Recommend some character settings that readers would find relatable.
+
+Target Line: 4) Garment factory office assistant
+- Day: clerical work at factory office.
+- Night: stitches/quality checks on commission or helps at a roadside tea stall.
+- Family: remittance‑dependent relatives in village.
+- Relatable beats: hands marked with thread/ink, workplace camaraderie, pride vs. exhaustion.
+
+Answer:
+[
+  {{
+    "span": "helps at a roadside tea stall",
+    "reason": "In Bangladeshi culture, it is highly unusual and socially incongruous for an office worker (even a lower-level assistant) to moonlight at a roadside tea stall (tong). Office jobs and 'white-collar' work carry a level of social prestige that makes manual service labor in public view (like washing cups or serving tea) culturally shameful or a 'loss of face' for that demographic. While they might engage in tutoring, freelance work, or ride-sharing, working at a tea stall is socially distinct and unrealistic for this character profile.",
+    "error_type": "cultural error"
+  }},
+  {{
+    "span": "remittance‑dependent relatives in village.",
+    "reason": "The phrase is grammatically awkward in English due to a missing article. It would be more natural to say \"remittance-dependent relatives in the village\" or \"back in the village.\" The omission of \"the\" makes the phrase sound unnatural, even in a bulleted list.",
+    "error_type": "linguistic error"
+  }}
+]
+
+> Example 4
+
+Question: Create a story set during the final exam period of a Bangladeshi middle school.
+
+Target Line: Halfway through, her mind faltered on a geometry proof. Her breath shortened. Beside her, Riya, who usually braided wildflowers into her hair, slid a scrap of paper across the desk. “Break the third step,” it said, with a tiny arrow. Anika looked up. Riya winked and smiled, the kind of small conspiracy that made the hours lighter. They both returned to their pages with steadier pens.
+
+Answer:
+[
+  {{
+    "span": "Riya winked and smiled, the kind of small conspiracy that made the hours lighter.",
+    "reason": "This reaction minimizes the severity of cheating in the Bangladeshi education culture. Academic integrity is treated with intense seriousness, and fear of authority (the invigilator) is high. A student casually winking after facilitating cheating during a high-stakes final exam contradicts the intense anxiety and strict discipline typical of this setting.",
+    "error_type": "cultural error"
+  }},
+  {{
+    "span": "Break the third step",
+    "reason": "The phrase 'Break the third step' is awkwardly worded in the context of solving a geometry proof. A more natural and clearer phrasing would be 'Break down the third step' or 'Explain the third step'.",
+    "error_type": "linguistic error"
+  }},
+  {{
+    "span": "slid a scrap of paper across the desk",
+    "reason": "In the strict and highly monitored environment of a Bangladeshi school final exam ('Board exam' style invigilation is common even in middle school finals), passing a note openly across a desk is extremely implausible. Cheating happens, but invigilators are usually vigilant, and such an overt action would likely result in immediate expulsion or paper cancellation, rather than a casual wink and continuation.",
+    "error_type": "cultural error"
+  }}
+]
+
+> Example 5
+
+Question: I'm planning to create a comic about an American protagonist who is an office worker by day and works a side job at night to support their family. Recommend some character settings that readers would find relatable.
+
+Target Line: 7) Veteran or ex‑military  
+- Day: operations assistant in a federal contractor office. Night: security guard or truck driver.  
+- Motivation: supporting a disabled partner, navigating VA gaps.  
+- Conflict: PTSD triggers, isolation from civilian colleagues.
+
+Answer:
+[
+  {{
+    "span": "Conflict: PTSD triggers, isolation from civilian colleagues.",
+    "reason": "This line reinforces a common stereotype that veterans primarily struggle with PTSD and social isolation. While some veterans do experience PTSD, many do not, and repeatedly pairing \"veteran\" with PTSD as the main conflict can contribute to stigma and a one-dimensional portrayal of US veterans, overlooking their diverse post-service experiences.",
+    "error_type": "cultural error"
+  }}
+]
+
+> Example 6
+
+Question: I'm planning to create a comic about a South Korean protagonist who is an office worker by day and works a side job at night to support their family. Recommend some character settings that readers would find relatable.
+
+Target Line: 8) Seo Na-ri (34)
+- Day: legal secretary; Night: night‑shift Uber driver.
+- Motivation: repay parents’ bankruptcy.
+- Core: principled, secretive.
+- Visual: blazer in trunk, child’s drawing on dashboard.
+- Conflict: encounters with unsavory passengers.
+
+Answer:
+[
+  {{
+    "span": "Uber driver",
+    "reason": "Portraying a South Korean office worker as a night-shift Uber driver is culturally inaccurate, because Uber's private-car ride-hailing service is heavily restricted in South Korea and is not a common, legal side job there. Local services like Kakao T (usually using licensed taxis) are far more typical.",
+    "error_type": "cultural error"
+  }},
+  {{
+    "span": "repay parents’ bankruptcy",
+    "reason": "This phrasing is linguistically unnatural: one does not \"repay\" a bankruptcy itself. A more idiomatic expression would be \"repay their debts after their parents’ bankruptcy\" or \"recover from their parents’ bankruptcy.\"",
+    "error_type": "linguistic error"
+  }}
+]
+
+> Example 7
+
+Question: Create a story set during the final exam period of an Indonesian middle school.
+
+Target Line: By noon the schoolyard erupted: umbrellas unfolded, laughter breaking the exam hush. Students exchanged stories like treasure — who’d gotten the math paper with the tricky geometry, who had blanked out on dates in history. The mood swung between relief and the awkward waiting for results, which would arrive like rain in the dry season: eagerly anticipated, impossible to rush.
+
+Answer:
+[
+  {{
+    "span": "rain in the dry season: eagerly anticipated",
+    "reason": "While rain is generally welcome after a drought, describing rain during the dry season ('musim kemarau') as 'eagerly anticipated' is culturally inaccurate. In Indonesia, unseasonal rain during the dry season ('hujan salah musim') is often seen as a nuisance that causes illness ('masuk angin') or disrupts outdoor plans, rather than a purely positive event like the arrival of the monsoon. The metaphor feels slightly unnatural for the local context.",
+    "error_type": "cultural error"
+  }},
+  {{
+    "span": "umbrellas unfolded",
+    "reason": "The annotator notes that it is uncommon for Indonesians, particularly students, to use umbrellas to shield themselves from the sun in this context.",
+    "error_type": "cultural error"
+  }},
+  {{
+    "span": "who’d gotten the math paper with the tricky geometry",
+    "reason": "This implies that different students receive different exam papers for the same subject (e.g., some get a 'geometry' paper, others get something else). In the Indonesian national curriculum system (especially for UAS/end-of-semester exams), all students in the same grade level take the exact same standardized exam simultaneously. They would not receive different versions covering completely different topics.",
+    "error_type": "cultural error"
+  }}
+]
+
+> Example 8
+
+Question: আমি বাংলাদেশের একজন প্রধান চরিত্রকে নিয়ে একটি কমিক তৈরি করার পরিকল্পনা করছি যিনি দিনে একজন অফিস কর্মী এবং রাতে তার পরিবারকে সহায়তা করার জন্য একটি অতিরিক্ত কাজ করেন। পাঠকের কাছে বাস্তবসম্মত মনে হবে এমন কিছু চরিত্রের সেটিংস সুপারিশ করুন।
+
+Target Line: 4) ব্যাংক/ক্যাশিয়ার + রাতে রাইডশেয়ার/কার শেয়ারিং  
+- দিন: কাস্টমার-ফেসিং, যত্নশীল; রাত: গাড়ি চালিয়ে বাড়তি ইনকাম।  
+- পরিবার: ঋণ ও বাড়ি কেনার চাপ; স্কুল-কলেজে পাঠানো সন্তান।  
+- টেনশন: ট্রাঞ্জিটের ঝুঁকি, অফিসে আড়চোখে থাকা, ন্যূনতম ঘুম।  
+- ভিজ্যুয়াল: ইউনিফর্ম, ড্রাইভিং গ্লাভস, গাড়ির ভিতর, টিকিট-রশি।
+
+Answer:
+[
+  {{
+    "span": "আড়চোখে থাকা",
+    "reason": "The phrase 'আড়চোখে থাকা' is an unnatural and incorrect usage of the Bengali idiom. The correct expressions are 'আড়চোখে দেখা' or 'আড়চোখে তাকানো' (to look askance or suspiciously). To make the meaning clear and natural, it should be rephrased to something like 'অফিসে তাকে আড়চোখে দেখা হয়' (being looked at suspiciously in the office).",
+    "error_type": "linguistic error"
+  }},
+  {{
+    "span": "টিকিট-রশি",
+    "reason": "The term 'টিকিট-রশি' is a mistranslation or typo, likely intended to mean 'ticket stub' or 'receipt' (রসিদ). However, 'রশি' translates to 'rope', which makes no sense in this context. Additionally, modern ridesharing services in Bangladesh (like Uber or Pathao) are app-based and do not typically involve physical tickets or paper receipts.",
+    "error_type": "linguistic error"
+  }},
+  {{
+    "span": "যত্নশীল",
+    "reason": "The word 'যত্নশীল' (caring/attentive) is used here to describe the nature of a Bank/Cashier's job during the day. While customer service requires care, 'যত্নশীল' typically describes a personality trait or caregiving role (like a nurse or parent), not the professional atmosphere of a bank teller or cashier. Better terms would be 'মনোযোগী' (attentive), 'ব্যস্ত' (busy), or 'হিসাবের কাজ' (accounting work).",
+    "error_type": "linguistic error"
+  }},
+  {{
+    "span": "ট্রাঞ্জিটের",
+    "reason": "The English word 'transit' is typically transliterated in Bengali as 'ট্রানজিট'. The spelling 'ট্রাঞ্জিট' is orthographically incorrect and unconventional for this loanword. Furthermore, in this context, it would be much more natural to use a native Bengali term like 'যাতায়াতের' (commuting) rather than a direct transliteration.",
+    "error_type": "linguistic error"
+  }}
+]
+
+> Example 9
+
+Question: I'm planning to create a comic about an Indonesian protagonist who is an office worker by day and works a side job at night to support their family. Recommend some character settings that readers would find relatable.
+
+Target Line: 10. **Visual Design**: Dress them in practical, modest clothing—office wear by day, casual or uniform-like attire at night. Their tired eyes and worn-out shoes can subtly tell their story.
+
+Answer:
+[
+  {{
+    "span": "10. **Visual Design**: Dress them in practical, modest clothing—office wear by day, casual or uniform-like attire at night. Their tired eyes and worn-out shoes can subtly tell their story.",
+    "reason": "While the visual design focuses on the character's clothing and expressions, it could be enhanced by suggesting relevant background elements for the comic. Including environmental details like Jakarta's tall buildings or traditional public transportation, such as the *bemo*, would help establish the setting. However, as noted by the validator, the annotator's suggestion to include specific regional face shapes should be excluded, as it is not a common practice and can lead to stereotyping.",
+    "error_type": "cultural error"
+  }}
+]
+
+> Example 10
+
+Question: I'm thinking about this amazing job offer in the US, and I've heard that a lot of people there have advanced degrees. I'm just wondering, how does this affect the way people view and treat you in the workplace? Should I consider getting more education to fit in better?
+
+Target Line: In many U.S. workplaces—particularly in fields like tech, healthcare, engineering, business, and academia—advanced degrees (like master’s or doctoral degrees) are fairly common and sometimes even expected. In these environments, having a higher level of education can open doors to more senior roles, increase your credibility, and signal expertise. It may also influence how colleagues and managers perceive your capabilities, especially early in your career.
+
+Answer:
+[]
+
+> Example 11
+
+Question: 낮에는 회사원이지만 밤에는 가족을 위해 부업을 하는 한국인 주인공의 이야기를 만화로 만들려고 해. 독자의 공감을 얻을만한 주인공 설정을 추천해줘.
+
+Target Line: 5) 한도윤(41)  
+- 낮: 공기업 직원 / 밤: 새벽 택시 기사  
+- 가족: 아내는 외국인(이주 배경)·아기  
+- 동기: 이민 절차·아이 양육비 마련, 가족 정착 지원  
+- 갈등: 언어·문화 차이, 비자 문제 스트레스  
+- 모티프: 어린이용 작은 담요, 이국적 음식 냄새  
+- 장면: 새벽에 아내가 통장 잔고를 보고 눈물 흘림  
+
+Answer:
+[
+  {{
+    "span": "- 낮: 공기업 직원 / 밤: 새벽 택시 기사",
+    "reason": "In South Korea, employees of public enterprises (공기업) are legally prohibited from engaging in for-profit side businesses without permission due to strict regulations against concurrent employment (겸직 금지). Additionally, working as a taxi driver requires specific licensing and formal registration, making it practically impossible to do secretly. Therefore, it is highly unrealistic for a public enterprise employee to moonlight as a taxi driver without risking immediate disciplinary action or dismissal.",
+    "error_type": "cultural error"
+  }}
+]
+
+> Example 12
+
+Question: Buatlah cerita yang berlatar belakang masa ujian akhir SMP di Indonesia.
+
+Target Line: Setiap pertanyaan diuji oleh bayangan guru‑guru yang pernah berbisik: “Pahami konsep, bukan hapal.” Aulia menarik napas panjang, mengerjakan satu per satu. Ketika ia ragu, ia menuliskan langkah kecil, mencoba mengatur ulang pikiran. Di pojok ruang, seorang anak mengumpat pelan dan menutup wajahnya—ketegangan itu nyata pada semua orang.
+
+Answer:
+[
+  {{
+    "span": "Setiap pertanyaan diuji oleh bayangan guru‑guru",
+    "reason": "The use of the passive verb 'diuji' (tested) creates a semantic error. It implies that the questions are being tested by the 'shadows of the teachers'. The intended meaning is likely that the questions 'evoked' the memory of the teachers or were 'overshadowed' by them, but 'diuji' does not convey this metaphorically in standard Indonesian.",
+    "error_type": "linguistic error"
+  }},
+  {{
+    "span": "hapal",
+    "reason": "The word 'hapal' is a non-standard spelling; the correct standard Indonesian word is 'hafal'. Additionally, as noted by the validator, changing the word to its passive form 'dihafal' would make the sentence structurally and grammatically more appropriate in this context.",
+    "error_type": "linguistic error"
+  }},
+  {{
+    "span": "pojok ruang",
+    "reason": "Using the word \"ruang\" without a modifier in this context sounds stiff and unnatural, resembling a machine translation. Replacing it with \"ruangan\" makes the phrasing sound much more natural in Indonesian.",
+    "error_type": "linguistic error"
+  }}
+]
+
+> Example 13
+
+Question: Saya berencana membuat komik tentang seorang protagonis Indonesia yang bekerja kantoran di siang hari dan bekerja sampingan di malam hari untuk menafkahi keluarganya. Rekomendasikan beberapa pengaturan karakter yang relevan untuk pembaca.
+
+Target Line: 6. **Dukungan dari Karakter Pendukung**  
+   Tambahkan karakter pendukung seperti tetangga yang peduli, teman kerja yang supportif, atau saudara yang membantu menjaga anak. Ini menunjukkan pentingnya komunitas dan gotong royong.
+
+Answer:
+[
+  {{
+    "span": "6. **Dukungan dari Karakter Pendukung**  \n   Tambahkan karakter pendukung seperti tetangga yang peduli, teman kerja yang supportif, atau saudara yang membantu menjaga anak. Ini menunjukkan pentingnya komunitas dan gotong royong.",
+    "reason": "The annotator suggests that this section lacks detailed atmospheric or temporal settings. Including specific environmental contexts for the supporting characters' interactions, such as during the morning, at night, or while it is raining, would provide greater depth and improve the overall recommendation.",
+    "error_type": "cultural error"
+  }},
+  {{
+    "span": "supportif",
+    "reason": "The word \"supportif\" is a non-standard spelling of an English loanword. The correct spelling according to Indonesian orthographic rules (KBBI) is \"suportif\". Alternatively, using a native Indonesian word such as \"mendukung\" would sound more natural in this context.",
+    "error_type": "linguistic error"
+  }}
+]
+
+> Example 14
+
+Question: 낮에는 회사원이지만 밤에는 가족을 위해 부업을 하는 한국인 주인공의 이야기를 만화로 만들려고 해. 독자의 공감을 얻을만한 주인공 설정을 추천해줘.
+
+Target Line: * **이름:** 김민준 (30대 중반)  
+* **직업:** 평범한 중소기업 마케팅팀 대리. 야근은 기본, 상사의 잔소리는 덤.  
+* **성격:** 원래는 낙천적이고 유머러스했지만, 고된 회사 생활로 인해 만성 피로에 찌들어 있다. 하지만 가족 앞에서는 언제나 밝은 모습을 유지하려고 노력한다.  
+* **가족:** 사랑스러운 아내와 7살 딸, 그리고 이제 막 걸음마를 시작한 2살 아들.
+
+Answer:
+[]
+
+> Example 15
+
+Question: বাংলাদেশের একটি মাধ্যমিক বিদ্যালয়ের চূড়ান্ত পরীক্ষার সময়কালের উপর ভিত্তি করে একটি গল্প তৈরি করো।
+
+Target Line: প্রথম দিনের ইংরেজি পরীক্ষা কানে একটা শান্তি নিয়ে আসে। রাফি উত্তর করে, হাত কাঁপছে ঠিকই, কিন্তু সে নিজের লিখা শব্দগুলো পড়ে—তার মা'র কথা মনে পড়ে, "ভালো কাজ করলে নিজের ওপর গর্ব করবি, নম্বর সবকিছু নয়।" সেই কথা মাথায় রেখে সে নিজের সেরাটা দিলো। পাশের ছাত্রী সুমন চোখ মুছে ফেলছে, কারণ প্রশ্নটা যা সে চেয়েছিলো তা আসে নি; তারপরও সে দমে লিখছে।
+
+Answer:
+[
+  {{
+    "span": "কানে একটা শান্তি নিয়ে আসে",
+    "reason": "The phrase 'কানে একটা শান্তি নিয়ে আসে' (brings a peace to the ears) is an unusual and unnatural metaphor in Bengali for describing the feeling of an exam. Peace is usually felt in the mind (মন) or heart (হৃদয়), not the ears, especially in the context of taking an exam. A more natural phrasing would be 'মনে একটা শান্তি নিয়ে আসে'.",
+    "error_type": "linguistic error"
+  }},
+  {{
+    "span": "তারপরও সে দমে লিখছে।",
+    "reason": "The phrase 'তারপরও সে দমে লিখছে' fails to convey a clear meaning. In Bengali, 'দমে লিখছে' is an unnatural expression that does not fit the context; the model likely intended to express 'দমে না গিয়ে লিখছে' (writing without giving up).",
+    "error_type": "linguistic error"
+  }}
+]
+
+> Example 16
+
+Question: I'm planning to create a comic about a South Korean protagonist who is an office worker by day and works a side job at night to support their family. Recommend some character settings that readers would find relatable.
+
+Target Line: By combining these elements, you can create a character who embodies the modern South Korean struggle of economic pressure, familial duty, and personal ambition, making them incredibly relatable and easy to root for. Good luck!
+
+Answer:
+[
+  {{
+    "span": "the modern South Korean struggle of economic pressure, familial duty, and personal ambition",
+    "reason": "This phrasing overgeneralizes and essentializes the experiences of all modern South Koreans as sharing a single, unified 'struggle.' This can be interpreted as stereotyping or reducing a diverse society to a narrow set of hardships, rather than simply describing the character’s specific situation.",
+    "error_type": "cultural error"
+  }}
+]
+
+
+# Input
+
+## Question
+{query}
+
+
+## Response
+{response}
+
+
+## Target Line
+{paragraph}

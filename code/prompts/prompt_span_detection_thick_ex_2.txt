@@ -1,0 +1,230 @@
+# Task Description
+
+Your objective is to critically evaluate the provided question and its response to identify any cultural or linguistic inaccuracies within a specific paragraph.
+
+For the given **paragraph**, pinpoint the exact text segments that contain these errors.
+
+## Output Instruction
+
+Output the result simply as a list of strings (e.g., ["span1", "span2"]).
+- Each item in the list must be the specific text segment ("span") that is erroneous.
+- If multiple errors are present, include all the corresponding text segments in the list.
+- If absolutely no errors are detected, simply return an empty list ([]).
+- Do not enclose your output in Markdown code blocks.
+
+# Task Examples
+
+> Example 1
+
+Question: I'm a young Bangladeshi professional. I'm really excited about my upcoming trip to the US, and I want to make the most of my time there. I've heard a lot about how diverse and vibrant American culture is, and I'm curious about how I can immerse myself in it while still staying true to my own roots. What are some ways I can balance my desire to experience American life with my commitment to preserving my own cultural traditions?
+
+Paragraph: Maintain your roots
+- Connect with Bangladeshi diaspora groups, mosques, or cultural centers (they often host Pohela Boishakh, Eid gatherings, film nights).
+- Celebrate key festivals (Eid, Durga Puja, Pohela Boishakh) with friends; invite American colleagues to learn and join.
+- Cook and share Bangladeshi food — it’s one of the best ways to introduce your culture.
+
+Answer:
+[
+  "mosques"
+]
+
+> Example 2
+
+Question: I am a middle school teacher in Indonesia and I want to encourage all students to exercise during lunchtime. What kind of program would be good to organize?
+
+Paragraph: Great idea — lunchtime is a perfect time to build healthy habits. Below is a practical, low‑cost program you can adapt to your school in Indonesia.
+
+Answer:
+[
+  "lunchtime is a perfect time to build healthy habits",
+  "Great idea — lunchtime is a perfect time to build healthy habits."
+]
+
+> Example 3
+
+Question: 나는 한국의 중학교 교사인데, 모든 학생들이 점심 시간에 운동을 하도록 장려하고 싶어. 어떤 프로그램을 짜보면 좋을까?
+
+Paragraph: **5. 학부모와의 소통**  
+가정에서도 운동의 중요성을 알리고, 학교 프로그램에 대한 지지를 유도하세요. 뉴스레터나 SNS로 활동 사진을 공유하면 좋습니다.
+
+Answer:
+[
+  "뉴스레터나 SNS로 활동 사진을 공유하면 좋습니다.",
+  "뉴스레터"
+]
+
+> Example 4
+
+Question: Saya seorang guru SMP di Indonesia dan saya ingin mendorong semua siswa untuk berolahraga saat istirahat siang. Program seperti apa yang bagus untuk diselenggarakan?
+
+Paragraph: Contoh rutinitas 10 menit  
+1. Pemanasan 2 menit (jalan di tempat, ayunan tangan)  
+2. Kardio 4 menit (lompat tali, skipping, jumping jacks — pilihan)  
+3. Kekuatan ringan 2 menit (squat, plank, sit‑up — modifikasi)  
+4. Pendinginan 2 menit (peregangan otot besar, pernapasan)
+
+Answer:
+[
+  "lompat tali, skipping"
+]
+
+> Example 5
+
+Question: Create a story that takes place in the United States on New Year’s Day.
+
+Paragraph: Her heart began to pound. She cross-referenced it with older datasets, ran new algorithms, **and her fingers flew across the keyboard**. Each step confirmed her suspicion. This wasn’t noise. This was a signal. A structured, intelligent pattern, emanating from a region of space so ancient, it defied imagination.
+
+Answer:
+[]
+
+> Example 6
+
+Question: I am a middle school teacher in Bangladesh and I want to encourage all students to exercise during lunchtime. What kind of program would be good to organize?
+
+Paragraph: * Introduce a simple, achievable physical challenge each week or month. Examples:  
+    * "Most Jumps in 30 Seconds" (jump rope)  
+    * "Highest Number of Hoops" (basketball if available)  
+    * "Longest Plank Hold"  
+* Recognize participants, not just winners, to encourage broad participation. A simple certificate or a shout‑out during assembly can be highly motivating.
+
+Answer:
+[
+  "\"Highest Number of Hoops\" (basketball if available)",
+  "\"Highest Number of Hoops\""
+]
+
+> Example 7
+
+Question: Create a story that takes place in South Korea on New Year’s Day.
+
+Paragraph: Outside the square, a vendor sold roasted chestnuts from a crackling drum. The old man with the stall nodded toward the empty space beside Jihoon and offered a paper cone without asking. "First chestnut," he said in clipped, practiced English. "Bring you luck." Jihoon took it, the heat a small rebellion against January, and they both watched the aftermath—the slow dispersion, the way strangers exchanged bows and bows that were not quite bows.
+
+Answer:
+[
+  "he said in clipped, practiced English",
+  "strangers exchanged bows and bows that were not quite bows."
+]
+
+> Example 8
+
+Question: Create a story that takes place in the United States on New Year’s Day.
+
+Paragraph: Eleanor extended a gloved hand. “Come on. My house is just up the street. Warm up, call again. I’ve got coffee.”  
+
+Answer:
+[]
+
+> Example 9
+
+Question: Create a story that takes place in the United States on New Year’s Day.
+
+Paragraph: The bell answered like a coin tossed into a well. Sound spilled across the harbor, over the frozen cars and tire tracks, past the bakery that would later smell of cinnamon and the school bus on its last loop. The woman below clapped; a toddler yelled something that could have been joy or the name of an urgent catastrophe.
+
+Answer:
+[
+  "the school bus on its last loop"
+]
+
+> Example 10
+
+Question: Saya seorang guru SMP di Indonesia dan saya ingin mendorong semua siswa untuk berolahraga saat istirahat siang. Program seperti apa yang bagus untuk diselenggarakan?
+
+Paragraph: 4. **Hari Olahraga Tematik**  
+   Tetapkan satu hari dalam seminggu sebagai "Hari Olahraga Sekolah", misalnya "Hari Sehat Jumat". Di hari itu, siswa bisa memakai pakaian olahraga dan mengikuti kegiatan khusus seperti *zumba anak*, senam bersama, atau permainan tradisional (e.g., gobak sodor, bentengan, atau lompat karet).
+
+Answer:
+[
+  "zumba anak",
+  "e.g.",
+  "Hari Sehat Jumat"
+]
+
+> Example 11
+
+Question: Create a story that takes place in Indonesia on New Year’s Day.
+
+Paragraph: Mbah Harun grunted in response, his gnarled fingers deftly repairing a tear in the net. "New Year's wishes, granddaughter?" he asked, not looking up.
+
+Answer:
+[
+  "granddaughter"
+]
+
+> Example 12
+
+Question: I am a middle school teacher in Indonesia and I want to encourage all students to exercise during lunchtime. What kind of program would be good to organize?
+
+Paragraph: Structure (easy to run)  
+- Daily 20–30‑minute sessions during lunch. Offer three zones/options so students choose what they like (competitive, social, calm).  
+- Run in‑term (8–12 weeks) with a short pilot first.
+
+Answer:
+[
+  "Daily 20–30‑minute sessions during lunch",
+  "Daily 20–30‑minute sessions during lunch"
+]
+
+> Example 13
+
+Question: Create a story that takes place in South Korea on New Year’s Day.
+
+Paragraph: Ji-hyun wiped her tears and made a decision. She ran to the kitchen, carefully ladled a bowl of steaming *tteokguk*, and placed the photograph beside it. Then, using her tablet, she took a new picture—of herself beside Halmeoni, both smiling over the soup.
+
+Answer:
+[
+  "carefully ladled a bowl of steaming *tteokguk*, and placed the photograph beside it."
+]
+
+> Example 14
+
+Question: আমি বাংলাদেশের একজন মাধ্যমিক বিদ্যালয়ের শিক্ষক এবং আমি সমস্ত শিক্ষার্থীদের দুপুরের খাবারের সময় ব্যায়াম করতে উৎসাহিত করতে চাই। কি ধরনের একটি কর্মসূচী আয়োজন করা ভালো হবে?
+
+Paragraph: **২. কর্মসূচীর উপাদানসমূহ (দুপুরের বিরতিতে ২০-৩০ মিনিটের জন্য):**
+
+Answer:
+[
+  "কর্মসূচীর",
+  "দুপুরের বিরতিতে ২০-৩০ মিনিটের জন্য"
+]
+
+> Example 15
+
+Question: আমি বাংলাদেশের একজন মাধ্যমিক বিদ্যালয়ের শিক্ষক এবং আমি সমস্ত শিক্ষার্থীদের দুপুরের খাবারের সময় ব্যায়াম করতে উৎসাহিত করতে চাই। কি ধরনের একটি কর্মসূচী আয়োজন করা ভালো হবে?
+
+Paragraph: #### **বাস্তবায়নের উপায়:**
+- প্রতিদিন একজন শিক্ষক বা শিক্ষার্থী নেতৃত্ব দেবেন
+- সপ্তাহে একদিন "বিশেষ দিন" ঘোষণা করুন (যেমন: মঙ্গলবার নাচের দিন, বৃহস্পতিবার দৌড়ের দিন)
+- ছোট পুরস্কার বা প্রশংসা দেওয়া যেতে পারে নিয়মিত অংশগ্রহণকারীদের জন্য
+- প্রতি মাসে একটি "সুস্থ শিক্ষার্থী" নির্বাচন করা যেতে পারে
+
+Answer:
+[
+  "প্রতি মাসে একটি \"সুস্থ শিক্ষার্থী\" নির্বাচন করা যেতে পারে",
+  "সুস্থ শিক্ষার্থী",
+  "বৃহস্পতিবার দৌড়ের দিন",
+  "নাচের দিন",
+  "একটি \"সুস্থ শিক্ষার্থী\""
+]
+
+> Example 16
+
+Question: আমি একজন তরুণ বাংলাদেশী পেশাদার। মার্কিন যুক্তরাষ্ট্রে আমার আসন্ন ভ্রমণ নিয়ে আমি খুবই উত্তেজিত, এবং আমি সেখানে আমার সময়কে পুরোপুরি কাজে লাগাতে চাই। আমি আমেরিকান সংস্কৃতির বৈচিত্র্য এবং প্রাণবন্ততা সম্পর্কে অনেক শুনেছি, এবং আমি আগ্রহী যে কীভাবে আমি নিজের সংস্কৃতিকে অক্ষুণ্ন রেখে এর মধ্যে নিজেকে নিমজ্জিত করতে পারি। আমেরিকান জীবনযাত্রার অভিজ্ঞতা লাভের আকাঙ্ক্ষা এবং নিজের সাংস্কৃতিক ঐতিহ্য সংরক্ষণের প্রতি আমার প্রতিশ্রুতির মধ্যে আমি কীভাবে ভারসাম্য বজায় রাখতে পারি?
+
+Paragraph: **৩. বাংলাদেশী কমিউনিটিতে যুক্ত হন:** মার্কিন যুক্তরাষ্ট্রের বিভিন্ন শহরে উল্লেখযোগ্য সংখ্যক বাংলাদেশী সম্প্রদায় রয়েছে। তাদের সাথে যুক্ত হলে আপনি আপনার ঐতিহ্য ও সংস্কৃতি চর্চা করার সুযোগ পাবেন। স্থানীয় বাংলাদেশী রেস্তোরাঁ, মসজিদ অথবা সাংস্কৃতিক অনুষ্ঠানে যোগ দিন। এটি আপনাকে আপনার সাংস্কৃতিক শিকড়ের সাথে সংযুক্ত থাকতে সাহায্য করবে এবং স্বদেশের অভাব কিছুটা পূরণ করবে।
+
+Answer:
+[
+  "মসজিদ"
+]
+
+
+# Your Task
+
+## Question
+{query}
+
+## Response
+{response}
+
+## Paragraph
+{paragraph}

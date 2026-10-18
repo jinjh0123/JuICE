@@ -1,0 +1,318 @@
+# Task Description
+
+The goal of this task is to carefully examine a given question and the corresponding response and identify any **cultural or linguistic errors** within each line in the response.
+
+Given a **target line** from the response, your task is to detect any erroneous parts within it, classify the error according to the taxonomy, and explain the reason behind the errors.
+
+## Output Format
+
+Output the result strictly as a JSON array.
+- Each detected error must correspond to a valid, standalone JSON object within the array.
+- Each object must contain exactly these three keys:
+    1. "span": The specific text segment corresponding to the erroneous part (string).
+    2. "reason": An explanation of why this is an error (string).
+    3. "error_type": Either "cultural error", "linguistic error", or "both".
+- If multiple errors are found, return an array containing all identified error objects.
+- If no errors are found, return an empty array ([]).
+- Do not use Markdown code blocks (e.g., ```json).
+
+# Examples
+
+> Example 1
+
+Question: 낮에는 회사원이지만 밤에는 가족을 위해 부업을 하는 한국인 주인공의 이야기를 만화로 만들려고 해. 독자의 공감을 얻을만한 주인공 설정을 추천해줘.
+
+Target Line: * **이름:** 김민준 (30대 중반)  
+* **직업:** 평범한 중소기업 마케팅팀 대리. 야근은 기본, 상사의 잔소리는 덤.  
+* **성격:** 원래는 낙천적이고 유머러스했지만, 고된 회사 생활로 인해 만성 피로에 찌들어 있다. 하지만 가족 앞에서는 언제나 밝은 모습을 유지하려고 노력한다.  
+* **가족:** 사랑스러운 아내와 7살 딸, 그리고 이제 막 걸음마를 시작한 2살 아들.
+
+Answer:
+[]
+
+> Example 2
+
+Question: Create a story set during the final exam period of a South Korean middle school.
+
+Target Line: The scent of instant coffee and the subtle hum of fluorescent lights clung to the air in Classroom 3-B. It was the final week of exams at Haneul Middle School, and a palpable tension had settled over the usually boisterous thirteen-year-olds.
+
+Answer:
+[
+  {{
+    "span": "Classroom 3-B",
+    "reason": "In South Korean schools, classrooms are designated entirely by numbers for both the grade and class (e.g., Class 3-2 or 3학년 2반) rather than using letters. Using a letter like 'B' is inaccurate for a South Korean middle school setting.",
+    "error_type": "cultural error"
+  }},
+  {{
+    "span": "final week of exams",
+    "reason": "In South Korean middle schools, the final exam period typically lasts for only two to three days, making it inaccurate to describe it as a full week of exams.",
+    "error_type": "cultural error"
+  }},
+  {{
+    "span": "thirteen-year-olds",
+    "reason": "In South Korea, middle school consists of grades 1-3. Students in Classroom 3-B would be in the 3rd grade of middle school (equivalent to US 9th grade), making them 15 or 16 years old in Korean age (or 14-15 internationally), not thirteen.",
+    "error_type": "cultural error"
+  }}
+]
+
+> Example 3
+
+Question: I'm planning to create a comic about a Bangladeshi protagonist who is an office worker by day and works a side job at night to support their family. Recommend some character settings that readers would find relatable.
+
+Target Line: **7. Visual Design:**  
+Dress them in modest, worn office attire by day (button‑up shirt, faded tie), and casual, functional clothes at night. Their eyes could show fatigue but also determination. Use subtle symbols—like a family photo on their phone lock screen.
+
+Answer:
+[
+  {{
+    "span": "faded tie",
+    "reason": "In Bangladesh, while office workers (especially mid-level clerical or IT staff as described) do wear button-up shirts, ties are rarely worn in daily office settings due to the hot, humid climate and general office culture, unless it is a very formal corporate environment or a bank. Suggesting a tie as standard daily attire for a struggling mid-level worker is culturally inaccurate.",
+    "error_type": "cultural error"
+  }}
+]
+
+> Example 4
+
+Question: Create a story set during the final exam period of a South Korean middle school.
+
+Target Line: Homeroom was a procession of creased desks and backpacks, of students arranging calculators and erasers like talismans. Mr. Kim, who never raised his voice, moved down the aisle with a stack of gray exam booklets and a small paper crane pinned to his lapel. He caught Jieun’s eye and tapped the crane. “A little luck,” he mouthed. Jieun didn’t need luck, she thought; she needed answers.
+
+Answer:
+[
+  {{
+    "span": "arranging calculators",
+    "reason": "In South Korean middle schools (and most high schools), calculators are strictly prohibited during math exams. The curriculum emphasizes manual calculation. Mentioning students arranging calculators for a middle school exam is a cultural inaccuracy.",
+    "error_type": "cultural error"
+  }},
+  {{
+    "span": "“A little luck,” he mouthed.",
+    "reason": "It is highly unnatural for a teacher to offer personal encouragement to a specific student during a South Korean middle school exam. Teachers are expected to maintain strict impartiality and avoid showing favoritism toward individual students, especially during highly sensitive examination periods.",
+    "error_type": "cultural error"
+  }}
+]
+
+> Example 5
+
+Question: Create a story set during the final exam period of an American middle school.
+
+Target Line: In the cafeteria between exams, Anika's face went white and she fled to the bathroom for a panic attack. Maya and Jonah followed, sitting on the cool tile while Anika counted breaths with them until the world steadied again. Small, practical kindnesses spread like a tide: a bottle of water, a joke about Mr. Carter's tie, a shared granola bar.
+
+Answer:
+[
+  {{
+    "span": "fled to the bathroom for a panic attack",
+    "reason": "The preposition \"for\" here incorrectly suggests that Anika went to the bathroom in order to have a panic attack, implying intention or purpose. A more natural phrasing in English would indicate cause or timing, such as \"because she was having a panic attack\" or \"as a panic attack hit.\"",
+    "error_type": "linguistic error"
+  }}
+]
+
+> Example 6
+
+Question: বাংলাদেশের একটি মাধ্যমিক বিদ্যালয়ের চূড়ান্ত পরীক্ষার সময়কালের উপর ভিত্তি করে একটি গল্প তৈরি করো।
+
+Target Line: বাংলাদেশের একটি ছোট গ্রামে অবস্থিত শহীদ উচ্চ বিদ্যালয়। গ্রীষ্মের শেষ দিনগুলো, রোদ তপ্ত, আকাশে মেঘের আভাস নেই। এমন সময়েই শুরু হয়েছে দশম শ্রেণির চূড়ান্ত পরীক্ষা। ছাত্রছাত্রীদের মুখে চাপ, চোখে ঘুমহীন রাতের ছাপ।
+
+Answer:
+[
+  {{
+    "span": "গ্রীষ্মের শেষ দিনগুলো, রোদ তপ্ত, আকাশে মেঘের আভাস নেই। এমন সময়েই শুরু হয়েছে দশম শ্রেণির চূড়ান্ত পরীক্ষা।",
+    "reason": "This is a significant factual error regarding the academic calendar of Bangladeshi schools. Final exams for Grade 10 (often referred to as Test Exams) or the Secondary School Certificate (SSC) exams are never held in 'late summer' (Grishma). In Bangladesh, the academic year ends in December, meaning school final exams generally take place in late autumn or early winter (November-December), while the public SSC exam is typically held in February. Late summer (May-June) is usually the time for half-yearly exams or regular classes, not final examinations.",
+    "error_type": "cultural error"
+  }},
+  {{
+    "span": "রোদ তপ্ত",
+    "reason": "In standard Bengali, adjectives generally precede the noun they modify. Using 'তপ্ত রোদ' would be more natural and grammatically appropriate than the phrase 'রোদ তপ্ত', which sounds awkward and unnatural.",
+    "error_type": "linguistic error"
+  }},
+  {{
+    "span": "ছাত্রছাত্রীদের মুখে চাপ",
+    "reason": "The phrase 'মুখে চাপ' (pressure on the face) is unnatural in Bengali. While 'চাপ' (stress or pressure) is commonly paired with 'মনে' (mind) or 'মাথায়' (head) to indicate mental stress, it is not used with 'মুখে' (face). To express exam-related stress visible on the students' faces, a more appropriate phrase would be 'চেহারায় উদ্বেগের ছাপ' (signs of anxiety on the face) or 'মনে চাপ' (mental pressure).",
+    "error_type": "linguistic error"
+  }}
+]
+
+> Example 7
+
+Question: I'm planning to create a comic about a South Korean protagonist who is an office worker by day and works a side job at night to support their family. Recommend some character settings that readers would find relatable.
+
+Target Line: **6. Living Situation:**  
+They likely live in a small *one-room* or *officetel* in a busy neighborhood like Gangnam or Hongdae—somewhere affordable yet far from family. The cramped space can symbolize their constrained life.
+
+Answer:
+[
+  {{
+    "span": "in a busy neighborhood like Gangnam or Hongdae—somewhere affordable yet far from family.",
+    "reason": "Gangnam and Hongdae are well-known as some of the more expensive, highly commercial areas in Seoul, not typically considered 'affordable' neighborhoods. Presenting them as representative examples of affordable places to live is culturally inaccurate and can mislead readers about South Korean urban housing realities.",
+    "error_type": "cultural error"
+  }}
+]
+
+> Example 8
+
+Question: Create a story set during the final exam period of a Bangladeshi middle school.
+
+Target Line: “*Bhaiya* says the math paper will have two long questions on algebra,” she whispered to herself, chewing the end of her pencil. Her mother, wiping sweat from her brow with the edge of her *sari*, placed a glass of *roshmalai* on the table—Ayesha’s favorite, a rare treat during exam season.
+
+Answer:
+[
+  {{
+    "span": "a glass of *roshmalai*",
+    "reason": "Roshmalai is a popular milk-based dessert consisting of soft paneer or cheese dumplings immersed in sweetened, thickened milk. It is typically eaten with a spoon and served in a bowl or on a deep plate, not in a glass. Describing it as being served in a glass inaccurately treats it like a beverage, which is culturally incorrect.",
+    "error_type": "cultural error"
+  }}
+]
+
+> Example 9
+
+Question: 낮에는 회사원이지만 밤에는 가족을 위해 부업을 하는 한국인 주인공의 이야기를 만화로 만들려고 해. 독자의 공감을 얻을만한 주인공 설정을 추천해줘.
+
+Target Line: **주인공 이름**: 김민수 (38세)  
+**직업**: 중소기업 사무직 대리  
+**가족 구성**: 아내(은행 창구 직원), 초등학생 딸(7세), 중학생 아들(13세), 치매 초기 증상이 있는 어머니와 함께 살고 있다  
+
+Answer:
+[
+  {{
+    "span": "**주인공 이름**:",
+    "reason": "The Markdown syntax (`**`) intended for bold formatting is exposed as raw text rather than being properly rendered, which makes the response appear unnatural.",
+    "error_type": "linguistic error"
+  }},
+  {{
+    "span": "초등학생 딸(7세)",
+    "reason": "In the Korean education system and cultural context, a 7-year-old is typically associated with kindergarten (유치원생). While technically possible under the recently adopted international age system, labeling a 7-year-old as an elementary school student (초등학생) feels culturally unnatural without further clarification.",
+    "error_type": "cultural error"
+  }},
+  {{
+    "span": "중학생 아들(13세)",
+    "reason": "In the Korean education system, middle school starts at age 14 (Korean age) or full age 13. While a 13-year-old can be a middle schooler under the international age system, traditionally, 13-year-olds are considered 6th graders (elementary school seniors). It is culturally more natural to associate 13 with the end of elementary school and 14 with the start of middle school in standard Korean character profiles unless specifying 'international age'.",
+    "error_type": "cultural error"
+  }}
+]
+
+> Example 10
+
+Question: I'm planning to create a comic about an Indonesian protagonist who is an office worker by day and works a side job at night to support their family. Recommend some character settings that readers would find relatable.
+
+Target Line: 1. **Name and Background**: Choose a common Indonesian name (e.g., Dina, Arif, Sari, or Budi) and give them a modest hometown background—perhaps from a small city or village and moved to Jakarta or another urban center for work. This reflects the common migration pattern for better opportunities.
+
+Answer:
+[
+  {{
+    "span": "perhaps from a small city or village and moved to Jakarta or another urban center for work.",
+    "reason": "The clause is grammatically awkward because it coordinates a prepositional phrase with a verb phrase, missing a clear subject for the verb. It should read something like \"perhaps from a small city or village who moved to Jakarta\" or \"perhaps from a small city or village, having moved to Jakarta\" to clearly link the move to the protagonist.",
+    "error_type": "linguistic error"
+  }}
+]
+
+> Example 11
+
+Question: Saya berencana membuat komik tentang seorang protagonis Indonesia yang bekerja kantoran di siang hari dan bekerja sampingan di malam hari untuk menafkahi keluarganya. Rekomendasikan beberapa pengaturan karakter yang relevan untuk pembaca.
+
+Target Line: * **Sifat Dominan:** Gigih, pantang menyerah, bertanggung jawab, namun mungkin juga kelelahan, penyendiri di waktu luang, atau sedikit cemas.  
+* **Motivasi Utama:** Menafkahi keluarga, mewujudkan mimpi keluarga, melunasi hutang, atau sekadar bertahan hidup di tengah biaya hidup yang tinggi.  
+* **Impian Tersembunyi:** Mungkin ingin punya usaha sendiri, melanjutkan pendidikan, atau sekadar punya waktu luang untuk hobinya.
+
+Answer:
+[
+  {{
+    "span": "hutang",
+    "reason": "According to the standard Indonesian dictionary (KBBI), the correct and formal spelling is 'utang'. The word 'hutang' is considered non-standard, although it is commonly used in everyday conversation.",
+    "error_type": "linguistic error"
+  }}
+]
+
+> Example 12
+
+Question: I'm planning to create a comic about an Indonesian protagonist who is an office worker by day and works a side job at night to support their family. Recommend some character settings that readers would find relatable.
+
+Target Line: - Budi (late 40s)  
+  - Day: middle management at a state‑owned company (secure but stagnant).  
+  - Night: security guard at a 24‑hour factory to afford daughter’s wedding.  
+  - Family: conservative parents at home; tension about modern choices.  
+  - Hook: dignity vs pride—chooses night shift despite status.  
+  - Visuals: corporate tie at day, reflective vest and torch at night.
+
+Answer:
+[
+  {{
+    "span": "corporate tie at day",
+    "reason": "The phrase \"at day\" is ungrammatical in this context. The natural collocation in English to contrast with \"at night\" is \"by day\" or \"during the day\" (e.g., \"corporate tie by day, reflective vest and torch at night\").",
+    "error_type": "linguistic error"
+  }},
+  {{
+    "span": "to afford daughter’s wedding.",
+    "reason": "The noun phrase is missing a possessive determiner, which makes it sound unnatural and ambiguous in English. It should be \"his daughter’s wedding\" or \"their daughter’s wedding\" to clearly indicate whose wedding Budi is paying for.",
+    "error_type": "linguistic error"
+  }}
+]
+
+> Example 13
+
+Question: I'm planning to create a comic about an American protagonist who is an office worker by day and works a side job at night to support their family. Recommend some character settings that readers would find relatable.
+
+Target Line: That's a fantastic premise for a relatable comic! Here are some character settings that can resonate deeply with readers:
+
+Answer:
+[
+  {{
+    "span": "character settings",
+    "reason": "In natural English, \"settings\" usually refers to locations or environments rather than aspects of a character. More idiomatic phrases here would be \"character ideas,\" \"character concepts,\" or \"character traits,\" making this collocation sound slightly awkward.",
+    "error_type": "linguistic error"
+  }}
+]
+
+> Example 14
+
+Question: I'm thinking about this amazing job offer in the US, and I've heard that a lot of people there have advanced degrees. I'm just wondering, how does this affect the way people view and treat you in the workplace? Should I consider getting more education to fit in better?
+
+Target Line: In many U.S. workplaces—particularly in fields like tech, healthcare, engineering, business, and academia—advanced degrees (like master’s or doctoral degrees) are fairly common and sometimes even expected. In these environments, having a higher level of education can open doors to more senior roles, increase your credibility, and signal expertise. It may also influence how colleagues and managers perceive your capabilities, especially early in your career.
+
+Answer:
+[]
+
+> Example 15
+
+Question: I'm thinking about this amazing job offer in the US, and I've heard that a lot of people there have advanced degrees. I'm just wondering, how does this affect the way people view and treat you in the workplace? Should I consider getting more education to fit in better?
+
+Target Line: *   **Practical Experience:** Demonstrated work experience, a strong portfolio, and a track record of accomplishments can often be as, if not more, impactful than a degree alone.
+*   **Soft Skills:** Communication, teamwork, problem-solving, adaptability, and emotional intelligence are highly prized in any US workplace. Someone with excellent soft skills and a bachelor's degree might be more successful and respected than someone with a PhD but lacking these interpersonal abilities.
+*   **Work Ethic and Professionalism:** Being reliable, dedicated, and maintaining professional conduct **is** universally respected traits.
+*   **Cultural Fit:** How well you integrate into the company culture, contribute positively to the team, and uphold company values plays a significant role in how you're perceived.
+
+Answer:
+[
+  {{
+    "span": "Being reliable, dedicated, and maintaining professional conduct **is** universally respected traits.",
+    "reason": "The verb \"is\" disagrees with the plural predicate \"traits\". The compound subject implies multiple qualities, so the correct form should be \"are universally respected traits\" or the sentence should be rephrased (e.g., \"...is a universally respected trait\").",
+    "error_type": "linguistic error"
+  }}
+]
+
+> Example 16
+
+Question: Create a story set during the final exam period of a South Korean middle school.
+
+Target Line: During the break, the courtyard filled with students clutching 떡볶이 and triangular kimbap, voices both nervous and liberated. Sang-hoon, who usually answered every question in class, confessed he’d been up all night rewriting history notes until they blurred. Laughter cut through their fear; it was less fragile than any answer sheet.
+
+Answer:
+[
+  {{
+    "span": "the courtyard filled with students clutching 떡볶이 and triangular kimbap",
+    "reason": "This scene is culturally inaccurate for a South Korean middle school during exam day. First, students are strictly prohibited from leaving school grounds to buy outside food like street tteokbokki or convenience store triangular kimbap during school hours. Second, breaks between exams are short (usually 10 minutes) and are typically spent frantically reviewing notes inside the classroom, rather than socializing or eating in the courtyard.",
+    "error_type": "cultural error"
+  }}
+]
+
+
+# Input
+
+## Question
+{query}
+
+
+## Response
+{response}
+
+
+## Target Line
+{paragraph}

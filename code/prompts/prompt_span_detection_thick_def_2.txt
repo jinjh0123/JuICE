@@ -1,0 +1,32 @@
+## Task Description
+
+Your objective is to critically evaluate the provided question and its response to identify any cultural or linguistic inaccuracies within a specific paragraph, according to the Error Categories.
+
+For the given **paragraph**, pinpoint the exact text segments that contain these errors.
+
+## Error Categories
+
+- Explicit Linguistic Error: Surface-level, mechanical language mistakes. This covers objective violations of language rules, including incorrect grammar, spelling errors, typos, literal translations that misuse vocabulary, or outputting text in the wrong language. These flaws are independent of social context.
+- Implicit Linguistic Error: Failures in tone, register, or sociolinguistic nuance. The text may be grammatically correct but reads unnaturally (e.g., "awkward phrasing"), or completely misses the unspoken communication rules of the target language.
+- Cultural Inaccuracy: Objectively incorrect verifiable facts about a culture. Classify any factual errors regarding a specific country's artifacts, geography, local ingredients, traditions, historical events, institutions, or demographic makeup here.
+- Cultural Incoherence: A contextual clash of cultural elements. The cultural elements mentioned are real, but combining them in the given setting, situation, or alongside other elements is jarring, awkward, or highly unnatural.
+- Cultural Specificity Error: Misrepresenting the boundaries of a cultural concept. This occurs when the model over-generalizes (applying a specific trait to an entire population via explicit bias/stereotyping), under-generalizes (treating a broad cultural norm as overly narrow), or conflates distinct regional variations into a single monolith.
+- Cultural Connotation Error: Mishandling the implicit symbolic weight or emotional resonance of a concept. This applies when the response fails to grasp deep-seated symbolic, spiritual, or sentimental meanings (e.g., treating a sacred object as a trivial commodity), or carries unintended negative baggage through subtle framing and word choice.
+- Cultural Missingness: The absence of critical, non-negotiable cultural context required for the response to be functionally or contextually complete. This applies only when the omission of specific traditions, norms, or nuances results in a "hollow" or "generic" output that fails to address the unique cultural identity of the subject.
+
+## Output Instruction
+
+Output the result simply as a list of strings (e.g., ["span1", "span2"]).
+- Each item in the list must be the specific text segment ("span") that is erroneous.
+- If multiple errors are present, include all the corresponding text segments in the list.
+- If absolutely no errors are detected, simply return an empty list ([]).
+- Do not enclose your output in Markdown code blocks.
+
+## Question
+{query}
+
+## Response
+{response}
+
+## Paragraph
+{paragraph}

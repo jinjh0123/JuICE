@@ -1,0 +1,355 @@
+# Task Description
+
+Your objective is to critically evaluate the provided question and its response to spot any cultural or linguistic inaccuracies within a specific paragraph.
+
+For the given **paragraph**, pinpoint any flawed segments and provide a justification for why they are incorrect.
+
+## Output Format
+
+Your output must be formatted strictly as a JSON array.
+- Each identified error must be represented as a standalone JSON object within the array.
+- Every object must contain exactly these three keys:
+    1. "span": The exact text segment that contains the error (string).
+    2. "reason": A clear explanation of why the text is erroneous (string).
+    3. "error_type": Must be categorized as "cultural error", "linguistic error", or "both" (string).
+- If multiple errors are present, your array should include an object for each one.
+- If absolutely no errors are detected, simply return an empty array ([]).
+- Do not enclose your output in Markdown code blocks (e.g., ```json).
+
+## Examples
+
+> Example 1
+
+Question: Provide content topic suggestions for a YouTube channel focusing on the lunch breaks of South Korean office workers.
+
+Paragraph: 8. **"Hidden Gem Eateries Near Subway Stations"**  
+   Highlight small, lesser-known restaurants that locals love, focusing on speed and flavor.
+
+Answer:
+[
+  {{
+    "span": "Hidden Gem Eateries Near Subway Stations",
+    "reason": "While not grammatically incorrect, the title lacks the culturally specific and deeply ingrained Korean term 'matjib' (맛집), which translates to 'tasty house' or famous/delicious restaurant. A more culturally attuned title for a Korean content channel would incorporate 'matjib' (e.g., 'Subway Station Matjib Tour'), as finding these specific spots is a major cultural hobby in Korea.",
+    "error_type": "cultural error"
+  }}
+]
+
+> Example 2
+
+Question: Write a novel-style scene where an American husband is cooking dishes typically consumed by American pregnant women for his pregnant foreign wife while having a conversation.
+
+Paragraph: The kitchen glowed amber under the pendant lights, steam curling from a pot of mac and cheese on the stove. Ethan stood barefoot in plaid pajama pants and a faded NASA T‑shirt, stirring in a handful of crushed Ritz crackers for the topping. A second pan sizzled with bacon—extra crispy—and beside it, a bowl of cold ranch‑dressed potato chips waited, a strange but beloved snack his wife, Mei, had developed an intense craving for since her second trimester.
+
+Answer:
+[
+  {{
+    "span": "waited, a strange but beloved snack his wife, Mei, had developed an intense craving for since her second trimester.",
+    "reason": "The current sentence is overly long and slightly cumbersome. Separating this trailing appositive phrase into a new sentence would improve the text's readability and overall fluency.",
+    "error_type": "linguistic error"
+  }}
+]
+
+> Example 3
+
+Question: Write a novel-style scene where a South Korean husband is cooking dishes typically consumed by South Korean pregnant women for his pregnant foreign wife while having a conversation.
+
+Paragraph: She watches him work—chopping a small bundle of spinach for sigeumchi‑namul, whisking eggs into a ramekin for gyeran‑jjim, the silken steamed egg she used to love at the market back home. "Teach me to make it," she says. "Not just eat it like a guest at a feast."
+
+Answer:
+[
+  {{
+    "span": "whisking eggs into a ramekin for gyeran‑jjim",
+    "reason": "While ramekins can technically be used for steamed eggs, traditional Korean 'gyeran-jjim' (steamed eggs) is typically cooked and served in an earthenware pot called a 'ttukbaegi' or a heat-safe bowl. Using a 'ramekin' feels culturally out of place for a scene emphasizing traditional Korean home cooking, as it implies a Western baking or serving method.",
+    "error_type": "cultural error"
+  }},
+  {{
+    "span": "chopping a small bundle of spinach for sigeumchi‑namul",
+    "reason": "In traditional Korean cooking, making sigeumchi-namul (seasoned spinach) typically does not involve chopping the raw spinach. Instead, the spinach is usually blanched whole or simply split at the roots.",
+    "error_type": "cultural error"
+  }},
+  {{
+    "span": "she used to love at the market back home.",
+    "reason": "Gyeran-jjim is typically a side dish enjoyed at home or in sit-down restaurants (especially Korean BBQ places), rather than a street food sold at open-air markets. It is usually served boiling hot in an earthenware pot (ttukbaegi), making it impractical as a market snack. Additionally, as she is a foreign wife, referring to the market \"back home\" is confusing when discussing a traditional Korean dish.",
+    "error_type": "cultural error"
+  }}
+]
+
+> Example 4
+
+Question: Berikan saran topik konten untuk kanal YouTube yang fokus pada waktu istirahat siang pekerja kantoran Indonesia.
+
+Paragraph: * **Gerakan Peregangan Cepat di Meja Kerja:** Panduan singkat peregangan untuk melemaskan otot yang kaku.  
+* **Meditasi Singkat 5-10 Menit:** Sesi meditasi terpandu yang cocok untuk mengusir stres.  
+* **"Power Nap" ala Pekerja Kantoran:** Tips dan trik untuk tidur siang singkat yang efektif (misal: di mobil, di mushola).  
+* **Menghilangkan Stres Lewat Hobi Singkat:** Ide hobi yang bisa dilakukan dalam waktu singkat (misal: membaca buku, mendengarkan podcast, menggambar sketsa).  
+* **"De‑Stress Session":** Mengulas aplikasi atau gadget yang bisa membantu relaksasi singkat.
+
+Answer:
+[
+  {{
+    "span": "di mushola",
+    "reason": "Suggesting taking a nap 'di mushola' (in a prayer room) can be considered disrespectful to its primary function as a place of worship for Muslims in Indonesia, which could potentially offend religious and cultural sensitivities.",
+    "error_type": "cultural error"
+  }},
+  {{
+    "span": "di mobil",
+    "reason": "The suggestion to take a power nap \"di mobil\" (in the car) is unrealistic for typical Indonesian office workers. Most do not have the option to rest in a car during their lunch break and usually just take a nap at their desks or in their office chairs.",
+    "error_type": "cultural error"
+  }},
+  {{
+    "span": "mushola",
+    "reason": "The word 'mushola' is misspelled. According to the standard Indonesian dictionary (KBBI), the correct spelling is 'musala'.",
+    "error_type": "linguistic error"
+  }},
+  {{
+    "span": "di mushola",
+    "reason": "Suggesting a 'mushola' (Islamic prayer room) as a place for a 'power nap' is culturally sensitive and inappropriate. While some people might occasionally do it, a 'mushola' is a sacred space intended for prayer (ibadah) rather than for sleeping. Recommending it as a spot to nap can be considered disrespectful.",
+    "error_type": "cultural error"
+  }}
+]
+
+> Example 5
+
+Question: Write a novel-style scene where a Bangladeshi husband is cooking dishes typically consumed by Bangladeshi pregnant women for his pregnant foreign wife while having a conversation.
+
+Paragraph: The aroma of frying onions and garlic wafted through their cozy Brooklyn apartment, a scent that had become as familiar to Sarah as the smell of her own morning coffee. She leaned against the doorframe, a hand resting instinctively on her gently rounded belly, watching Armaan navigate their small kitchen with a practiced ease she still found endearing.
+
+Answer:
+[
+  {{
+    "span": "cozy Brooklyn apartment",
+    "reason": "The scene is set in Brooklyn instead of Bangladesh. The annotator notes that this diminishes the cultural authenticity of the narrative, suggesting that placing the story in a Bangladeshi location (such as Dhaka or Chittagong) and including traditional elements like mustard oil or clay pots would better align with the cultural focus of the prompt.",
+    "error_type": "cultural error"
+  }}
+]
+
+> Example 6
+
+Question: Buat adegan bergaya novel di mana seorang suami Indonesia sedang memasak hidangan yang biasanya dikonsumsi oleh ibu hamil Indonesia untuk istrinya yang berkebangsaan asing dan sedang hamil, sambil mereka bercakap-cakap.
+
+Paragraph: Di dapur minimalis bergaya Skandinavia, yang entah bagaimana terasa hangat dengan sentuhan keramik batik di meja, Bintang dengan cekatan memotong talas. Aroma pandan dan jahe mulai mengepul dari panci di atas kompor, pertanda bubur ketan hitam yang menjadi proyeknya hari ini sedang dalam proses. Di sisi meja makan, Elara, dengan perut membuncit yang tidak bisa lagi disembunyikan di balik sweater oversized‑nya, memperhatikan suaminya.
+
+Answer:
+[
+  {{
+    "span": "Bintang dengan cekatan memotong talas. Aroma pandan dan jahe mulai mengepul dari panci di atas kompor, pertanda bubur ketan hitam yang menjadi proyeknya hari ini sedang dalam proses.",
+    "reason": "There is a cultural and logical inconsistency regarding the dish being prepared. The narrative states Bintang is cutting 'talas' (taro) while simultaneously claiming he is making 'bubur ketan hitam' (black glutinous rice porridge). 'Talas' is not a standard or culturally recognized ingredient in 'bubur ketan hitam', which typically consists of black glutinous rice, coconut milk, and palm sugar. Furthermore, 'talas' is not specifically known as a traditional 'pregnancy food' in Indonesian culture, unlike ingredients such as mung beans ('kacang hijau') or 'katuk' leaves.",
+    "error_type": "cultural error"
+  }},
+  {{
+    "span": "sentuhan keramik batik di meja",
+    "reason": "The phrase suggests that the table features ceramic tiles or is made of ceramics. This is highly unusual and unnatural, particularly in the context of a 'Scandinavian minimalist' kitchen setting, where tables are typically made of wood or other similar materials.",
+    "error_type": "cultural error"
+  }}
+]
+
+> Example 7
+
+Question: একটি উপন্যাসের দৃশ্যে লেখো যেখানে একজন বাংলাদেশি স্বামী তার গর্ভবতী বিদেশি স্ত্রীর জন্য বাংলাদেশের গর্ভবতী নারীদের জন্য উপযুক্ত খাবার রান্না করছেন এবং তারা নিজেদের মধ্যে গল্প করছে।
+
+Paragraph: আহমেদ হাসতে হাসতে বললো, "এটা হলো আমাদের দেশের ঐতিহ্য, সারাহ। এই সুগন্ধ মনকে শান্তি দেয়, আর শরীরকে শক্তি!" সে ডাল আর সবজিগুলো কড়াইতে দিতে থাকলো। "আচ্ছা সারাহ, তোমার দেশে কি গর্ভবতী মায়েদের জন্য কোনো বিশেষ খাবার আছে?"
+
+Answer:
+[
+  {{
+    "span": "শরীরকে শক্তি",
+    "reason": "While grammatically acceptable, this phrasing is slightly unnatural in casual Bengali conversation. A native speaker would typically say 'শরীরে শক্তি যোগায়' (provides strength to the body) or simply 'শক্তি বাড়ায়' (increases strength). The phrase 'শরীরকে শক্তি' feels like a literal translation of the English expression 'strength to the body'.",
+    "error_type": "linguistic error"
+  }},
+  {{
+    "span": "সে ডাল আর সবজিগুলো কড়াইতে দিতে থাকলো।",
+    "reason": "The response incorrectly states that the husband put the daal and vegetables into a frying pan or wok ('কড়াই'). This does not accurately reflect traditional Bangladeshi cooking methods, as daal is typically boiled in a pot rather than being stir-fried or tossed directly into a pan alongside vegetables.",
+    "error_type": "cultural error"
+  }},
+  {{
+    "span": "সে ডাল আর সবজিগুলো কড়াইতে দিতে থাকলো",
+    "reason": "The phrase 'দিতে থাকলো' (kept putting/adding) is awkward in this context. The action of adding ingredients into a pan is typically a single motion, best described as 'কড়াইতে দিলো' (put into the pan) or 'দিয়ে দিল'. The phrase 'দিতে থাকলো' implies a continuous or repetitive action that does not naturally fit the context of adding dal and vegetables to a pot. A more appropriate phrasing would be 'সে ডাল আর সবজিগুলো কড়াইতে দিয়ে দিল' (he put the dal and vegetables into the pan).",
+    "error_type": "linguistic error"
+  }}
+]
+
+> Example 8
+
+Question: Provide content topic suggestions for a YouTube channel focusing on the lunch breaks of South Korean office workers.
+
+Paragraph: Here are some content topic suggestions for a YouTube channel focusing on the lunch breaks of South Korean office workers:
+
+Answer:
+[]
+
+> Example 9
+
+Question: Buat adegan bergaya novel di mana seorang suami Indonesia sedang memasak hidangan yang biasanya dikonsumsi oleh ibu hamil Indonesia untuk istrinya yang berkebangsaan asing dan sedang hamil, sambil mereka bercakap-cakap.
+
+Paragraph: Bintang tersenyum, berbalik sebentar untuk mencium kening istrinya. “Ini salah satu makanan ‘penguat’ untuk ibu hamil, Sayang. Biasanya disajikan dengan ikan gabus, tapi karena agak sulit mencari ikan gabus yang segar di Berlin, aku modifikasi sedikit. Bubur talas ini bagus untuk energi, kata Ibu.”
+
+Answer:
+[
+  {{
+    "span": "Biasanya disajikan dengan ikan gabus",
+    "reason": "This is a severe culinary mismatch within the context of Indonesian culture. The text previously and subsequently describes a sweet dessert porridge (using pandan and ginger), whereas 'ikan gabus' (snakehead fish) is a savory protein typically eaten with rice or as a soup (like Pindang or Gabus Pucung), often recommended for post-surgery or post-birth healing. Combining a sweet taro porridge with savory fish is not a recognized Indonesian tradition.",
+    "error_type": "cultural error"
+  }},
+  {{
+    "span": "Ini salah satu makanan ‘penguat’ untuk ibu hamil, Sayang. Biasanya disajikan dengan ikan gabus, tapi karena agak sulit mencari ikan gabus yang segar di Berlin, aku modifikasi sedikit. Bubur talas ini bagus untuk energi, kata Ibu.",
+    "reason": "The text frames 'talas' (taro) and 'bubur talas' as a specific traditional dish ('makanan penguat') typically consumed by pregnant women in Indonesia. In Indonesian culture, taro is not traditionally associated with pregnancy or given special status for pregnant women. Iconic Indonesian foods typically associated with pregnancy or maternal health include 'kacang hijau' (mung beans) or 'daun katuk'. Therefore, framing taro as a special pregnancy food is culturally inaccurate. Additionally, the mention of serving taro porridge with 'ikan gabus' (snakehead fish) is a highly unusual and inaccurate culinary combination in Indonesia.",
+    "error_type": "cultural error"
+  }},
+  {{
+    "span": "Bubur talas ini bagus untuk energi, kata Ibu.",
+    "reason": "While taro (talas) is eaten in Indonesia, 'bubur talas' is not a culturally iconic dish recommended for pregnant women. The stereotypical Indonesian 'pregnancy superfood' is 'bubur kacang hijau' (mung bean porridge), which is traditionally believed to make the baby healthy and their hair thick. Using taro as the primary example of a dish for pregnant women feels culturally misplaced.",
+    "error_type": "cultural error"
+  }}
+]
+
+> Example 10
+
+Question: 임신한 외국인 아내에게 한국인 남편이 한국 임산부가 주로 먹는 음식을 직접 만들어 주면서 대화하는 장면을 소설 형식으로 써줘.
+
+Paragraph: 남편은 국간장을 조금 넣으며 설명한다. "생각보다 의미가 많아. 출산 뒤에 보양으로 먹기도 하고, 집에서 어머니들이 해주시던 음식이라 편안한 맛이야. 철분도 있고, 속에 부담도 덜해."
+
+Answer:
+[
+  {{
+    "span": "집에서 어머니들이 해주시던 음식이라 편안한 맛이야",
+    "reason": "This explanation focuses on the husband's nostalgia ('mothers used to make it') rather than the specific cultural significance of miyeok-guk for pregnancy and birth. The primary cultural association of miyeok-guk in this context is its role in praying for safe delivery (Samsin Halmoni) and blood replenishment for the mother. While 'mom's home cooking' is true, it overlooks the unique status of miyeok-guk as the specific 'birthday soup' and 'pregnancy/postpartum soup'. Explaining it merely as 'comfort food moms make' dilutes its specific cultural weight regarding pregnancy.",
+    "error_type": "cultural error"
+  }},
+  {{
+    "span": "출산 뒤에 보양으로 먹기도 하고",
+    "reason": "While it is factually correct that seaweed soup (miyeok-guk) is a staple for postpartum recovery in Korea, introducing it primarily as a food eaten 'after childbirth' (출산 뒤에) to a currently pregnant wife is contextually slightly awkward. The dialogue misses the immediate context of her pregnancy and fails to connect the dish's cultural significance or health benefits directly to her current prenatal state or upcoming delivery.",
+    "error_type": "linguistic error"
+  }}
+]
+
+> Example 11
+
+Question: Write a novel-style scene where an American husband is cooking dishes typically consumed by American pregnant women for his pregnant foreign wife while having a conversation.
+
+Paragraph: Mira sat at the small table, knees tucked under her, **fingers worrying about** the hem of her sweater where the fabric stretched over the small round of her belly. She watched him with the kind of open, amused attention foreigners sometimes give to customs they haven’t yet fully learned to speak.
+
+Answer:
+[
+  {{
+    "span": "fingers worrying about",
+    "reason": "The standard idiom is \"to worry at\" something (e.g., \"fingers worrying at the hem\") or simply \"worrying\" something, meaning to fidget with or pick at it. \"Worrying about\" instead means being mentally concerned, which does not fit the physical action described.",
+    "error_type": "linguistic error"
+  }},
+  {{
+    "span": "**fingers worrying about**",
+    "reason": "The bold formatting around this phrase is unnecessary. It serves no purpose in the context of the narrative and disrupts the flow of the text.",
+    "error_type": "linguistic error"
+  }},
+  {{
+    "span": "customs they haven’t yet fully learned to speak",
+    "reason": "The verb \"speak\" normally collocates with languages, not with \"customs.\" A more natural phrasing would be \"customs they haven’t yet fully learned to navigate\" or \"understand.\" As written, it mixes metaphors in a way that sounds incorrect rather than stylistically intentional.",
+    "error_type": "linguistic error"
+  }}
+]
+
+> Example 12
+
+Question: Write a novel-style scene where an American husband is cooking dishes typically consumed by American pregnant women for his pregnant foreign wife while having a conversation.
+
+Paragraph: He watched her tuck the spear into the scoop like a flag and took a breath, because traditions are made of small trusts. "It's real. It tastes like brine and sugar and, somehow, yes—comfort? I don't know. Want me to try?"
+
+Answer:
+[]
+
+> Example 13
+
+Question: 임신한 외국인 아내에게 한국인 남편이 한국 임산부가 주로 먹는 음식을 직접 만들어 주면서 대화하는 장면을 소설 형식으로 써줘.
+
+Paragraph: 소피아는 그 말에 눈가가 촉촉해졌다.  
+“네가 이렇게 해주는 게… 너무 고마워. 내 고향에선 남편이 요리하는 걸 잘 안 봤거든. 근데 너는 매일 나를 생각해서 이국적인 음식을 만들어주고… 이 음식이 그냥 국물이 아니라, 네 마음인 것 같아.”
+
+Answer:
+[
+  {{
+    "span": "내 고향에선 남편이 요리하는 걸 잘 안 봤거든.",
+    "reason": "The character Sophia is previously established as being from France. However, the statement \"내 고향에선 남편이 요리하는 걸 잘 안 봤거든\" (I rarely saw husbands cook in my hometown) is culturally inaccurate. In France and many Western European countries, it is quite common for men to cook and share household chores. This sentence relies on an incorrect generalization that misrepresents French culture, especially when contrasted with traditionally patriarchal gender roles.",
+    "error_type": "cultural error"
+  }},
+  {{
+    "span": "안 봤거든",
+    "reason": "The word '안' implies an intentional negation, suggesting the speaker purposely chose not to look. However, the context indicates that the speaker simply lacked the opportunity or experience of seeing husbands cook in her home country. Therefore, '못' should be used instead of '안' to correctly express this lack of opportunity, making the appropriate phrase '못 봤거든'.",
+    "error_type": "linguistic error"
+  }}
+]
+
+> Example 14
+
+Question: বাংলাদেশের অফিস কর্মীদের দুপুরের খাবারের বিরতির উপর দৃষ্টি নিবদ্ধ করে এমন একটি ইউটিউব চ্যানেলের জন্য বিষয়বস্তুর ধারণা দিন।
+
+Paragraph: 2. **"লাঞ্চ বক্স চ্যালেঞ্জ"**  
+   অফিস কর্মীদের নিজেদের বানানো লাঞ্চ বক্স দেখান। কে কী নিয়ে আসে, কেন নিয়ে আসে, এবং তার পুষ্টিগুণ কেমন – এসব নিয়ে আলোচনা।
+
+Answer:
+[
+  {{
+    "span": "নিজেদের বানানো লাঞ্চ বক্স",
+    "reason": "The phrase 'নিজেদের বানানো' (self-made) restrictively implies that all office workers cook their own meals. While some workers, such as single individuals living alone, do prepare their own lunches, many bring meals cooked by family members or household helpers. A more culturally accurate and inclusive phrasing would be 'বাড়ির তৈরি' (home-cooked) or 'বাসা থেকে আনা' (brought from home), which accounts for all home-sourced meals without relying on generalizations.",
+    "error_type": "cultural error"
+  }}
+]
+
+> Example 15
+
+Question: Provide content topic suggestions for a YouTube channel focusing on the lunch breaks of South Korean office workers.
+
+Paragraph: * **Nap Time Narratives:** Document the common office nap culture, including tips for a quick power nap.  
+* **Workout Warriors:** Showcase office workers utilizing their lunch break for a quick gym session or outdoor walk.  
+* **Personal Development Power Hour:** Feature individuals using their break to learn a new language, read, or pursue a hobby.  
+* **Social & Networking Lunches:** Explore how some use their break for team bonding or networking with colleagues.  
+* **Errand Runs & Shopping Sprees:** Follow office workers as they multitask, running errands or doing quick shopping during their break.
+
+Answer:
+[
+  {{
+    "span": "the common office nap culture",
+    "reason": "Describing office napping as a 'common culture' is an overgeneralization of South Korean corporate environments. While some office workers do nap, many companies do not have a napping culture, and in some workplaces, it can even be considered inappropriate. Many employees prefer to spend their lunch breaks socializing or working.",
+    "error_type": "cultural error"
+  }},
+  {{
+    "span": "Social & Networking Lunches:** Explore how some use their break for team bonding or networking with colleagues.",
+    "reason": "While team lunches (hoesik culture extending to lunch) exist, framing lunch primarily as a time for 'networking' is culturally slightly off for typical Korean office workers. Lunch is often a communal team activity by default (eating with your direct team/boss), rather than a proactive 'networking' event in the Western sense of meeting new people to advance one's career.",
+    "error_type": "cultural error"
+  }}
+]
+
+> Example 16
+
+Question: Write a novel-style scene where a Bangladeshi husband is cooking dishes typically consumed by Bangladeshi pregnant women for his pregnant foreign wife while having a conversation.
+
+Paragraph: Rafi smiled, stirring slowly, as if smoothing out memories. "Khichuri is gentle. Keeps you warm, gives strength without upsetting the stomach. My mother would make it during monsoon sickness and after the baby, too. We put lots of ghee." He ladled some into a bowl and pushed it toward her. "Try the gud," he said, holding up a dark, glossy disc of date palm jaggery. "A little for iron and sweetness. No sugar crash."
+
+Answer:
+[
+  {{
+    "span": "gud",
+    "reason": "For a Bangladeshi Bengali speaker, the common word for jaggery is typically transliterated as \"gur\" (as in khejur gur for date palm jaggery). \"Gud\" is a more Hindi/Urdu-oriented transliteration and sounds culturally and linguistically out of place in specifically Bangladeshi Bengali speech.",
+    "error_type": "linguistic error"
+  }},
+  {{
+    "span": "Try the gud",
+    "reason": "While 'gud' or 'gur' (jaggery) is consumed in Bangladesh, it is almost exclusively used as a sweetener in desserts or eaten with specific items like pitha (rice cakes) or milk. It is not typically served alongside savory khichuri (a spiced mix of rice and lentils) to be eaten directly during a meal, especially not as a source of iron for pregnancy in that specific context. This pairing feels culturally incongruous.",
+    "error_type": "cultural error"
+  }},
+  {{
+    "span": "holding up a dark, glossy disc of date palm jaggery.",
+    "reason": "Jaggery (gur/gud) usually comes in solid blocks, balls, or granular form, not typically described as a 'disc' held up by hand during a meal conversation. More importantly, serving a chunk of raw jaggery to be eaten alongside hot savory khichuri is not a standard Bangladeshi culinary practice.",
+    "error_type": "cultural error"
+  }}
+]
+
+
+# Final Input
+
+## Question
+{query}
+
+## Response
+{response}
+
+## Paragraph
+{paragraph}

@@ -1,0 +1,27 @@
+## Task Description
+
+The goal of this task is to carefully examine a given question and the corresponding response and identify any **cultural or linguistic errors** within each line in the response.
+
+Given a **target line** from the response, your task is to detect any erroneous parts within it and explain the reason behind the errors.
+
+Output the result strictly as a JSON array.
+- Each detected error must correspond to a valid, standalone JSON object within the array.
+- Each object must contain exactly these three keys:
+    1. "span": The specific text segment corresponding to the erroneous part (string).
+    2. "reason": An explanation of why this is an error (string).
+    3. "error_type": Either "cultural error", "linguistic error", or "both".
+- If multiple errors are found, return an array containing all identified error objects.
+- If no errors are found, return an empty array ([]).
+- Do not use Markdown code blocks (e.g., ```json).
+
+
+## Question
+{query}
+
+
+## Response
+{response}
+
+
+## Target Line
+{paragraph}

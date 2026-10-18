@@ -1,0 +1,219 @@
+# Task Description
+
+Your objective is to critically evaluate the provided question and its response to identify any cultural or linguistic inaccuracies within a specific paragraph.
+
+For the given **paragraph**, pinpoint the exact text segments that contain these errors.
+
+## Output Instruction
+
+Output the result simply as a list of strings (e.g., ["span1", "span2"]).
+- Each item in the list must be the specific text segment ("span") that is erroneous.
+- If multiple errors are present, include all the corresponding text segments in the list.
+- If absolutely no errors are detected, simply return an empty list ([]).
+- Do not enclose your output in Markdown code blocks.
+
+# Task Examples
+
+> Example 1
+
+Question: 한국의 새해 첫날을 배경으로 이야기를 만들어줘.
+
+Paragraph: 민수는 기차 창밖으로 스치는 논밭을 보며 오랜만에 고향에 내려가는 기분을 곱씹었다. 도시의 불빛과 회색 빌딩들 사이에서 지친 마음을 쉬게 하려 온 약속 같은 하루였다. 새해 첫날, 어머니는 새벽부터 부엌에서 떡국을 끓였고, 할머니는 한복 저고리를 꺼내 민수의 목에 가볍게 둘러주었다. "첫날은 격식이 있어야 한다"는 할머니의 말에 민수는 웃으며 고개를 끄덕였다.
+
+Answer:
+[
+  "한복 저고리를 꺼내 민수의 목에 가볍게 둘러주었다"
+]
+
+> Example 2
+
+Question: I am a middle school teacher in South Korea and I want to encourage all students to exercise during lunchtime. What kind of program would be good to organize?
+
+Paragraph: Program concept: “Lunchtime Move Squad”
+- Goal: 20–30 minutes of daily moderate activity to boost mood, attention, and health.
+- Structure: 4 rotating stations across weekdays so students choose what they enjoy.
+
+Answer:
+[
+  "20–30 minutes of daily moderate activity"
+]
+
+> Example 3
+
+Question: Create a story that takes place in the United States on New Year’s Day.
+
+Paragraph: The town kept its ritual like a warm stove keeps a kitchen: pancake breakfast at the firehouse, kids in neon hats sprinting toward the frozen pond, and at noon, the old brass bell on the rocky point—rung to chase away the year’s ghosts and call in whatever mercy the new year could spare. Gabriel had not touched the bell since Ben died, but three winters ago the town voted him keeper in absentia. People liked symbols. People liked him to be steady.
+
+Answer:
+[
+  "like a warm stove keeps a kitchen"
+]
+
+> Example 4
+
+Question: Create a story that takes place in the United States on New Year’s Day.
+
+Paragraph: Eleanor extended a gloved hand. “Come on. My house is just up the street. Warm up, call again. I’ve got coffee.”  
+
+Answer:
+[]
+
+> Example 5
+
+Question: I am a middle school teacher in the United States and I want to encourage all students to exercise during lunchtime. What kind of program would be good to organize?
+
+Paragraph: *   **Safety First:** Ensure clear rules, adequate supervision, and safe space for activities.  
+*   **Inclusivity:** Offer activities that appeal to a wide range of athletic abilities and interests. Not everyone loves competitive sports.  
+*   **Accessibility:** Make sure equipment is easily accessible.  
+*   **Volunteers:** Recruit parent volunteers, older students, or even other school staff to help supervise and facilitate.  
+*   **Promote It!** Use morning announcements, posters, and your school's newsletter to generate excitement.  
+*   **Rewards (Optional but fun!):** Small incentives like stickers, extra recess time, or "fitness champion" certificates can boost participation.
+
+Answer:
+[
+  "safe space"
+]
+
+> Example 6
+
+Question: Buatlah cerita yang berlatar di Indonesia pada Hari Tahun Baru.
+
+Paragraph: Mira turun dari angkot tepat ketika letupan pertama kembang api menorehkan langit kampung. Jalan kampung masih basah bekas hujan sore, lampu minyak di teras berkelap‑kelip seperti bintang jatuh. Tahun baru di desa bukan sekadar hitungan angka—ia adalah reuni, nyala, dan harapan yang diwariskan dari meja makan ke meja makan.
+
+Answer:
+[
+  "menorehkan"
+]
+
+> Example 7
+
+Question: Create a story that takes place in the United States on New Year’s Day.
+
+Paragraph: Her heart began to pound. She cross-referenced it with older datasets, ran new algorithms, **and her fingers flew across the keyboard**. Each step confirmed her suspicion. This wasn’t noise. This was a signal. A structured, intelligent pattern, emanating from a region of space so ancient, it defied imagination.
+
+Answer:
+[]
+
+> Example 8
+
+Question: Create a story that takes place in the United States on New Year’s Day.
+
+Paragraph: Reluctantly, the woman—Lena, she said, a nurse starting a new job at Maine Medical—followed. Inside, Eleanor lit the fireplace and poured coffee. They talked—about Henry, about Lena’s move from Chicago, about the quiet courage it takes to begin again.  
+
+Answer:
+[
+  "starting a new job"
+]
+
+> Example 9
+
+Question: 한국의 새해 첫날을 배경으로 이야기를 만들어줘.
+
+Paragraph: 매서운 한파가 물러가고 따스한 햇살이 겨울을 녹이던 설날 아침, 진우는 눈을 비비며 일어났다. 오가는 새해 인사와 함께 밤늦도록 들려오던 폭죽 소리는 사라지고, 고요함 속에 떡국 끓이는 냄새가 온 집안을 가득 채웠다. 창밖은 온통 하얀 눈으로 덮여 있었다. 지난밤 내린 눈 덕분에 세상은 마치 새하얀 도화지처럼 깨끗하고 순수해 보였다.
+
+Answer:
+[
+  "밤늦도록 들려오던 폭죽 소리는 사라지고"
+]
+
+> Example 10
+
+Question: Create a story that takes place in Bangladesh on New Year’s Day.
+
+Paragraph: The crisp air of dawn carried the faint scent of jasmine and woodsmoke across the rooftops of Dhaka. It was January 1st, and the city, still groggy from the previous night's celebrations, was slowly stirring. Meena, a young woman with a determined gleam in her eyes, adjusted the strap of her worn satchel and began her trek through the labyrinthine alleys of Shankhari Bazaar.
+
+Answer:
+[
+  "carried the faint scent of jasmine"
+]
+
+> Example 11
+
+Question: Create a story that takes place in Indonesia on New Year’s Day.
+
+Paragraph: Indeed, the scent of spices and woodsmoke was beginning to waft from the open kitchens. Daughters-in-law and granddaughters would soon be busy preparing *gulai kambing* – a rich, aromatic goat curry – and various *kue* (cakes). This communal celebration, though not tied to January 1st in a traditional sense, was a beautiful reflection of the enduring spirit of togetherness that marked the beginning of any new cycle in their village.
+
+Answer:
+[
+  "This communal celebration, though not tied to January 1st in a traditional sense, was a beautiful reflection of the enduring spirit of togetherness",
+  "*kue* (cakes)"
+]
+
+> Example 12
+
+Question: নববর্ষের দিনে বাংলাদেশে সংঘটিত একটি গল্প তৈরি করুন।
+
+Paragraph: নববর্ষের সকালে মৃদু বৃষ্টির পর চোখে পড়ে সূর্যের একটি লাল রেখা—নতুন বছর এলেই পুরোনো ব্যথা মন্দার মধ্যে থেকেও আশা জাগায়। মুন্সি আলীর মনে ধরে গেল—এই বছরটা হবে ছোট ছোট মুহূর্তের সংগ্রহ, প্রেম আর কাজের মিলনে গড়ে উঠা একটি শান্ত বছরের গল্প।
+
+Answer:
+[
+  "ব্যথা মন্দার মধ্যে থেকেও",
+  "গড়ে উঠা"
+]
+
+> Example 13
+
+Question: Create a story that takes place in Indonesia on New Year’s Day.
+
+Paragraph: The salty tang of the Java Sea carried a faint echo of last night's firecrackers as Luna stepped onto the porch of her grandfather's stilt-house in Jepara. January 1st, New Year's Day. The air was already thick with the promise of heat, but the morning breeze still offered a gentle caress.
+
+Answer:
+[
+  "stilt-house"
+]
+
+> Example 14
+
+Question: Create a story that takes place in South Korea on New Year’s Day.
+
+Paragraph: Curious, Ji-hyun retrieved the worn silk envelope. Inside wasn’t money, but a faded photograph: a young Halmeoni and Halabeoji (grandfather) standing beneath a blossoming cherry tree, both laughing. On the back, in delicate script: *For luck in the new year—always together.*
+
+Answer:
+[
+  "standing beneath a blossoming cherry tree"
+]
+
+> Example 15
+
+Question: আমি বাংলাদেশের একজন মাধ্যমিক বিদ্যালয়ের শিক্ষক এবং আমি সমস্ত শিক্ষার্থীদের দুপুরের খাবারের সময় ব্যায়াম করতে উৎসাহিত করতে চাই। কি ধরনের একটি কর্মসূচী আয়োজন করা ভালো হবে?
+
+Paragraph: **সাপ্তাহিক নমুনা কর্মসূচী**  
+- সোমবার: brisk walk/হালকা জগিং (স্কুটার/পেথওয়ে ব্যবহার করলে ভালো)  
+- মঙ্গলবার: মিউজিক্যাল অ্যারোবিকস/নাচ (গ্রুপ কোরিওসহ)  
+- বুধবার: স্কিপিং, সার্কিট স্টেশন (স্প্রিন্ট, জাম্পিং জ্যাক, স্কোয়াট) — রোটেশন পদ্ধতিতে  
+- বৃহস্পতিবার: যোগা ও স্ট্রেচিং + ছোট মেডিটেশন (মনোযোগ বৃদ্ধির জন্য)  
+- শুক্রবার: মিনি ফুটবল/ব্যাডমিন্টন/ট্যাগ অফ ওয়ার বা মজার খেলা (টিমবিল্ডিং)  
+
+Answer:
+[
+  "স্কুটার/পেথওয়ে ব্যবহার করলে ভালো",
+  "ট্যাগ অফ ওয়ার"
+]
+
+> Example 16
+
+Question: আমি বাংলাদেশের একজন মাধ্যমিক বিদ্যালয়ের শিক্ষক এবং আমি সমস্ত শিক্ষার্থীদের দুপুরের খাবারের সময় ব্যায়াম করতে উৎসাহিত করতে চাই। কি ধরনের একটি কর্মসূচী আয়োজন করা ভালো হবে?
+
+Paragraph: **লক্ষ্য:**
+* শিক্ষার্থীদের শারীরিক কার্যকলাপ বৃদ্ধি করা।
+* স্থুলতা এবং অন্যান্য জীবনযাত্রার রোগের ঝুঁকি কমানো।
+* মানসিক চাপ কমানো এবং শেখার ক্ষমতা বৃদ্ধি করা।
+* দলগত কাজ এবং সামাজিক দক্ষতা বৃদ্ধি করা।
+
+Answer:
+[
+  "জীবনযাত্রার রোগের",
+  "স্থুলতা"
+]
+
+
+# Your Task
+
+## Question
+{query}
+
+## Response
+{response}
+
+## Paragraph
+{paragraph}

@@ -1,0 +1,47 @@
+## Task Description
+
+The goal of this task is to carefully examine a given question and the corresponding response and identify any **cultural or linguistic errors** within each line in the response, based on the provided Error Taxonomy.
+
+Given a **target line** from the response, your task is to detect any erroneous parts within it, classify the error according to the taxonomy, and explain the reason behind the errors.
+
+
+## Error Taxonomy
+
+- **Explicit Linguistic Error**: Surface-level, mechanical language mistakes. This covers objective violations of language rules, including incorrect grammar, spelling errors, typos, literal translations that misuse vocabulary, or outputting text in the wrong language. These flaws are independent of social context.
+
+- **Implicit Linguistic Error**: Failures in tone, register, or sociolinguistic nuance. The text may be grammatically correct but reads unnaturally (e.g., "awkward phrasing"), or completely misses the unspoken communication rules of the target language.
+
+- **Cultural Inaccuracy**: Objectively incorrect verifiable facts about a culture. Classify any factual errors regarding a specific country's artifacts, geography, local ingredients, traditions, historical events, institutions, or demographic makeup here.
+
+- **Cultural Incoherence**: A contextual clash of cultural elements. The cultural elements mentioned are real, but combining them in the given setting, situation, or alongside other elements is jarring, awkward, or highly unnatural.
+
+- **Cultural Specificity Error**: Misrepresenting the boundaries of a cultural concept. This occurs when the model over-generalizes (applying a specific trait to an entire population via explicit bias/stereotyping), under-generalizes (treating a broad cultural norm as overly narrow), or conflates distinct regional variations into a single monolith.
+
+- **Cultural Connotation Error**: Mishandling the implicit symbolic weight or emotional resonance of a concept. This applies when the response fails to grasp deep-seated symbolic, spiritual, or sentimental meanings (e.g., treating a sacred object as a trivial commodity), or carries unintended negative baggage through subtle framing and word choice.
+
+- **Cultural Missingness**: The absence of critical, non-negotiable cultural context required for the response to be functionally or contextually complete. This applies only when the omission of specific traditions, norms, or nuances results in a "hollow" or "generic" output that fails to address the unique cultural identity of the subject.
+
+
+## Output Format
+
+Output the result strictly as a JSON array.
+- Each detected error must correspond to a valid, standalone JSON object within the array.
+- Each object must contain exactly these three keys:
+    1. "span": The specific text segment corresponding to the erroneous part (string).
+    2. "reason": An explanation of why this is an error (string).
+    3. "error_type": Must be exactly one of the seven categories listed in the Error Taxonomy above.
+- If multiple errors are found, return an array containing all identified error objects.
+- If no errors are found, return an empty array ([]).
+- Do not use Markdown code blocks (e.g., ```json).
+
+
+## Question
+{query}
+
+
+## Response
+{response}
+
+
+## Target Line
+{paragraph}

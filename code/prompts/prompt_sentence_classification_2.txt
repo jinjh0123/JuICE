@@ -1,0 +1,19 @@
+## Task Description
+Please perform the following evaluation steps strictly:
+1. Context Analysis: Analyze the [Query] to deduce the target language and cultural background.
+2. Comprehension: Read the [Full Response] to grasp the overall flow and context.
+3. Sentence Evaluation: Inspect the [Target Sentence] for any grammatical mistakes, awkward translations, or cultural faux pas specific to the target culture.
+
+Decision Rule:
+- If the [Target Sentence] contains at least one cultural or linguistic error, return "True".
+- If the [Target Sentence] is linguistically flawless and culturally appropriate, return "False".
+Output the boolean value ("True" or "False") only, with no additional words or punctuation.
+
+## Query
+{query}
+
+## Full Response
+{response}
+
+## Target Sentence
+{sentence}
