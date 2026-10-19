@@ -25,7 +25,7 @@ Each JSON file is an object keyed by `qa_id`, the unique identifier of a query-r
 - `response_text`: Model-generated response.
 - `error_groups`: Object containing the aggregated error groups, keyed by `error_group_id`.
     - `errors`: Object containing the individual error annotations in the group, keyed by `error_id`.
-        - `paragraph_idx_list`: Zero-based indices of the paragraphs in `response_text` containing the error span. The evaluation code separates paragraphs using `\n\n`.
+        - `paragraph_idx_list`: Zero-based indices of the paragraphs in `response_text` containing the error span. Paragraphs within each response are separated by `\n\n`.
         - `detector_id`: Identifier of the human annotator or model that detected the error.
         - `detector_type`: Detector source: `human` or `model`.
         - `span`: Text span identified as erroneous.
@@ -42,7 +42,7 @@ Each JSON file is an object keyed by `qa_id`, the unique identifier of a query-r
 - `sentences`: List of sentence objects with their associated error annotations.
     - `sentence_idx`: String identifier locating a sentence within `response_text`, in the format `{paragraph_index}_{line_index}_{sentence_index}`, where all three indices are zero-based. Paragraphs within each response are separated by `\n\n`, and lines within each paragraph by `\n`. Each line is split into sentences using `nltk.tokenize.sent_tokenize` (English, Korean, Indonesian) or `bnlp.NLTKTokenizer.sentence_tokenize` (Bengali).
     - `sentence_text`: Sentence text.
-    - `error_ids`: IDs of the individual error annotations associated with the sentence, corresponding to `error_id` keys in `JuICE.json`. The sentences without any annotated errors have an empty list.
+    - `error_ids`: IDs of the individual error annotations associated with the sentence, corresponding to `error_id` keys in `JuICE.json`. An empty list indicates that the sentence has no annotated errors.
     - `error_categories`: Taxonomy categories associated with the sentence's errors.
 
 
