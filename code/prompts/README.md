@@ -1,6 +1,8 @@
 # Data Construction Prompts
 
-The `prompt_data_*.txt` files contain the prompts used for post-processing during the construction of the JuICE benchmark. They support "refinement and aggregation" and "classification based on the thick error taxonomy."
+During the construction of the JuICE benchmark, the LLM responses to the queries were generated using the prompt in [prompt_span_detection_0.txt](prompt_span_detection_0.txt).
+
+The `prompt_data_*.txt` files contain the prompts used for post-processing. They support "refinement and aggregation" and "classification based on the thick error taxonomy."
 
 
 # Evaluation Prompts
