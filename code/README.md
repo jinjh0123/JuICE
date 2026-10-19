@@ -26,7 +26,7 @@ bash run_sentence_classification.sh
 ```
 
 Each shell script sequentially runs its corresponding `*_1_inference.py` script for every model in `models.json` and every prompt ID in its `PROMPTS` variable.
-By default, both runners use the four base prompts for their task. Choose prompts from the [prompts](prompts/README.md) directory and update `PROMPTS` in the shell
+By default, both runners use the four base prompts for their task. Choose prompts from the [prompts](prompts/) directory and update `PROMPTS` in the shell
 script to run the variants.
 
 You can also run inference for a single model and prompt directly, for example:

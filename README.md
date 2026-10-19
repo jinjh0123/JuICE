@@ -12,8 +12,8 @@ As large language models (LLMs) are increasingly deployed to users around the wo
 
 ## Contents
 
-- For our JuICE dataset, see the [data](data/README.md) directory.
-- For LLM-judge evaluation, see the [code](code/README.md) directory.
+- For our JuICE dataset, see the [data](data/) directory.
+- For LLM-judge evaluation, see the [code](code/) directory.
 
 ## BibTex
 ```
