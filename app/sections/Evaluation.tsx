@@ -18,26 +18,26 @@ const SPAN_RESULT_GROUPS: ResultGroup[] = [
   {
     group: 'Data Construction Models',
     rows: [
-      { model: 'gemini-3.1-pro-preview', precision: 0.4798, recall: 0.5735, f1: 0.5225 },
-      { model: 'gpt-5.5',                precision: 0.4939, recall: 0.5298, f1: 0.5112 },
+      { model: 'gemini-3.1-pro-preview', precision: 0.4646, recall: 0.5535, f1: 0.5052 },
+      { model: 'gpt-5.5',                precision: 0.4779, recall: 0.5158, f1: 0.4961 },
     ],
   },
   {
     group: 'Proprietary Models',
     rows: [
-      { model: 'claude-opus-4.7',         precision: 0.5653, recall: 0.3741, f1: 0.4503 },
-      { model: 'gemini-3-flash-preview',   precision: 0.4044, recall: 0.6025, f1: 0.4839 },
-      { model: 'claude-haiku-4.5',         precision: 0.3375, recall: 0.4072, f1: 0.3691 },
-      { model: 'gpt-5.4-mini',             precision: 0.4228, recall: 0.2422, f1: 0.3079 },
+      { model: 'claude-opus-4.7',         precision: 0.5509, recall: 0.3617, f1: 0.4367 },
+      { model: 'gemini-3-flash-preview',   precision: 0.3857, recall: 0.5778, f1: 0.4626 },
+      { model: 'claude-haiku-4.5',         precision: 0.3205, recall: 0.3854, f1: 0.3500 },
+      { model: 'gpt-5.4-mini',             precision: 0.3998, recall: 0.2252, f1: 0.2881 },
     ],
   },
   {
     group: 'Open-Source Models',
     rows: [
-      { model: 'gemma-4-31B-it',                     precision: 0.6105, recall: 0.3535, f1: 0.4450, std: { precision: 0.0425, recall: 0.0342, f1: 0.0186 } },
-      { model: 'gpt-oss-120b',                        precision: 0.3317, recall: 0.4102, f1: 0.3657, std: { precision: 0.0221, recall: 0.0213, f1: 0.0109 } },
-      { model: 'Qwen3-30B-A3B-Instruct',              precision: 0.2328, recall: 0.4822, f1: 0.3128, std: { precision: 0.0135, recall: 0.0383, f1: 0.0087 } },
-      { model: 'Llama-4-Scout-17B-16E-Instruct',      precision: 0.2216, recall: 0.4219, f1: 0.2805, std: { precision: 0.0290, recall: 0.1003, f1: 0.0156 } },
+      { model: 'gemma-4-31B-it',                     precision: 0.5947, recall: 0.3401, f1: 0.4300, std: { precision: 0.0443, recall: 0.0318, f1: 0.0170 } },
+      { model: 'gpt-oss-120b',                        precision: 0.3123, recall: 0.3860, f1: 0.3442, std: { precision: 0.0211, recall: 0.0196, f1: 0.0096 } },
+      { model: 'Qwen3-30B-A3B-Instruct',              precision: 0.2090, recall: 0.4338, f1: 0.2810, std: { precision: 0.0112, recall: 0.0352, f1: 0.0058 } },
+      { model: 'Llama-4-Scout-17B-16E-Instruct',      precision: 0.1979, recall: 0.3788, f1: 0.2506, std: { precision: 0.0266, recall: 0.0908, f1: 0.0136 } },
     ],
   },
 ]
@@ -55,18 +55,18 @@ const CATEGORY_RECALL_GROUPS: CategoryGroup[] = [
   {
     group: 'Linguistic Errors',
     rows: [
-      { category: 'Explicit Linguistic Error', type: 'thin',  recallRange: [0.37, 0.72], avg: 0.57 },
-      { category: 'Implicit Linguistic Error', type: 'thick', recallRange: [0.24, 0.46], avg: 0.36 },
+      { category: 'Explicit Linguistic Error', type: 'thin',  recallRange: [0.36, 0.72], avg: 0.55 },
+      { category: 'Implicit Linguistic Error', type: 'thick', recallRange: [0.23, 0.44], avg: 0.34 },
     ],
   },
   {
     group: 'Cultural Errors',
     rows: [
-      { category: 'Cultural Inaccuracy',        type: 'thin',  recallRange: [0.41, 0.72], avg: 0.53 },
-      { category: 'Cultural Incoherence',       type: 'thick', recallRange: [0.38, 0.62], avg: 0.47 },
-      { category: 'Cultural Specificity Error', type: 'thick', recallRange: [0.30, 0.51], avg: 0.42 },
-      { category: 'Cultural Connotation Error', type: 'thick', recallRange: [0.28, 0.60], avg: 0.43 },
-      { category: 'Cultural Missingness',       type: 'thick', recallRange: [0.21, 0.35], avg: 0.26 },
+      { category: 'Cultural Inaccuracy',        type: 'thin',  recallRange: [0.38, 0.69], avg: 0.51 },
+      { category: 'Cultural Incoherence',       type: 'thick', recallRange: [0.35, 0.57], avg: 0.43 },
+      { category: 'Cultural Specificity Error', type: 'thick', recallRange: [0.28, 0.47], avg: 0.39 },
+      { category: 'Cultural Connotation Error', type: 'thick', recallRange: [0.25, 0.55], avg: 0.40 },
+      { category: 'Cultural Missingness',       type: 'thick', recallRange: [0.19, 0.31], avg: 0.245 },
     ],
   },
 ]
@@ -106,7 +106,7 @@ export const Evaluation = () => {
 
       <p className="text-gray-700 leading-relaxed mb-8">
         Span-level erroneous span detection proves difficult across all evaluated models —
-        the best F1 reaches only <strong>0.52</strong>, and open-source models trail significantly at 0.28–0.45.
+        the best F1 reaches only <strong>0.51</strong>, and open-source models trail significantly at 0.25–0.43.
         Performance drops sharply on <em>thick</em> cultural errors, such as cultural missingness and connotation errors,
         which require interpretive cultural judgment that models consistently fail to exercise.
       </p>
